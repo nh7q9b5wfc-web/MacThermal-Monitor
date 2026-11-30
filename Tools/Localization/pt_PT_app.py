@@ -260,5 +260,10 @@ T = {
 "macOS": "macOS",
 "macOS notifications": "Notificações do macOS",
 "macOS thermal state": "Estado térmico do macOS",
+"Enabled": "Ativado",
+"Requires approval in System Settings": "Requer aprovação nas Definições do Sistema",
+"Not registered": "Não registado",
+"Not found (move the app to the Applications folder)": "Não encontrado (mova a aplicação para a pasta Aplicações)",
+"Login item status: %@": "Estado do item de início de sessão: %@",
 "min": "mín.", "s": "s", "t": "t", "v": "v",
 }

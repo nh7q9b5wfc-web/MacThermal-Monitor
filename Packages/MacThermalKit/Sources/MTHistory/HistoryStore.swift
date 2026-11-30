@@ -244,6 +244,13 @@ public final class HistoryStore: @unchecked Sendable {
             tier = long
         }
         var points = tier.points(id, since: since)
+        // O nível nativo ainda não cobre o período (ex.: após reiniciar com histórico restaurado):
+        // acrescenta antes os pontos agregados de 10 s/60 s anteriores ao primeiro ponto nativo.
+        if tier.resolution == 0, let rawOldest = raw.oldestTime, rawOldest > since {
+            let older = (medium.count > 0 ? medium : long).points(id, since: since)
+                .filter { $0.date.timeIntervalSince1970 < rawOldest }
+            points = older + points
+        }
         // Inclui o intervalo agregado em curso (para as resoluções de 10 s / 60 s).
         if tier.resolution > 0 {
             let acc = tier.resolution == HistoryStore.mediumResolution ? mediumAcc : longAcc

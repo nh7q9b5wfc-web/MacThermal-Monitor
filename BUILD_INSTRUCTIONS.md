@@ -42,7 +42,7 @@ xcodebuild -project MacThermalMonitor.xcodeproj -scheme MacThermalMonitor -confi
 ## Testes
 
 ```bash
-cd Packages/MacThermalKit && swift test                       # 72 testes Swift Testing + 2 XCTest
+cd Packages/MacThermalKit && swift test                       # 75 testes Swift Testing + 2 XCTest
 xcodebuild test -project MacThermalMonitor.xcodeproj -scheme MacThermalMonitor -destination 'platform=macOS' -derivedDataPath build/DerivedData   # inclui os 15 testes da app
 ```
 

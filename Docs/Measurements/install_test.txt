@@ -1,0 +1,23 @@
+1. Integridade e montagem
+  ✔ SHA-256 confere
+  ✔ hdiutil verify
+  ✔ DMG montado
+  ✔ atalho para Aplicações
+  ✔ fundo gráfico
+  ✔ ícone do volume
+2. Instalação em /Applications
+  ✔ copiado para /Applications
+  ✔ assinatura válida após instalação
+  ✔ Universal (x86_64 arm64)
+3. Primeira execução com preferências de teste
+  ✔ em execução (PID 19262)
+  ✔ executa a cópia de /Applications
+4. Encerramento
+  ✔ terminou corretamente
+  ✔ histórico gravado ao terminar (4419 bytes)
+5. Reabertura e preservação
+  ✔ reabriu
+  ✔ frequência (5 s) preservada
+  ✔ unidade (°F) preservada
+  ✔ histórico persistente preservado
+Resultado: 17 passaram, 0 falharam

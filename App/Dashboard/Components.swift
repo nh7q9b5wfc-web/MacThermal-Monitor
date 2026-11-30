@@ -235,3 +235,33 @@ enum TimeText {
         d.formatted(date: .omitted, time: .standard)
     }
 }
+
+/// Mini-gráfico que só volta a ser calculado e desenhado quando muda a "época" (por omissão,
+/// a cada 10 s). Os valores numéricos continuam a atualizar em cada recolha; os gráficos de
+/// tendência não precisam dessa frequência — reduz o custo de CPU com a janela aberta.
+struct ThrottledSparkline: View, Equatable {
+    let id: SensorID
+    let range: TimeInterval
+    let maxPoints: Int
+    let unit: TemperatureUnit
+    let isTemperature: Bool
+    let epoch: Int
+    let colorValue: Double?
+    let history: HistoryStore
+
+    static func epoch(for date: Date, every seconds: TimeInterval = 10) -> Int {
+        Int(date.timeIntervalSince1970 / seconds)
+    }
+
+    nonisolated static func == (l: ThrottledSparkline, r: ThrottledSparkline) -> Bool {
+        l.id == r.id && l.epoch == r.epoch && l.unit == r.unit && l.range == r.range
+    }
+
+    var body: some View {
+        let u = unit
+        let temp = isTemperature
+        let pts = ChartData.points(history.series(id, range: range, maxPoints: maxPoints), series: "s",
+                                   transform: { temp ? u.convert(fromCelsius: $0) : $0 })
+        Sparkline(points: pts, color: temp ? TemperatureTint.color(colorValue) : .accentColor)
+    }
+}

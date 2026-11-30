@@ -1,0 +1,1 @@
+final_menubar_cpu%=0.343 footprint=34MB | window_open_cpu%=2.300 footprint=82MB | Process 18724: 0 leaks for 0 total leaked bytes.

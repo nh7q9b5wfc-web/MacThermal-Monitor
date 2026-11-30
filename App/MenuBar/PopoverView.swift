@@ -152,10 +152,6 @@ struct PopoverTile: View {
         let value = id.flatMap { monitor.snapshot.value($0) }
         let level = ThermalLevel.forTemperature(value, threshold: settings.alerts.threshold(for: metric))
         let unit = settings.temperatureUnit
-        let points = id.map {
-            ChartData.points(monitor.history.series($0, range: 300, maxPoints: 90), series: "s",
-                             transform: unit.convert(fromCelsius:))
-        } ?? []
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
                 Image(systemName: MetricText.symbol(metric)).foregroundStyle(.secondary)
@@ -165,7 +161,15 @@ struct PopoverTile: View {
             }
             ValueText(text: settings.formatter.temperature(value), size: 22,
                       color: settings.menuBar.useColors ? level.color : .primary)
-            Sparkline(points: points, color: TemperatureTint.color(value)).frame(height: 24)
+            Group {
+                if let id {
+                    ThrottledSparkline(id: id, range: 300, maxPoints: 90, unit: unit, isTemperature: true,
+                                       epoch: ThrottledSparkline.epoch(for: monitor.snapshot.timestamp, every: 4),
+                                       colorValue: value, history: monitor.history)
+                        .equatable()
+                }
+            }
+            .frame(height: 24)
         }
         .padding(10)
         .card(cornerRadius: 10)

@@ -119,9 +119,10 @@ struct SensorRow: View {
                 }
             }
             Spacer()
-            Sparkline(points: ChartData.points(monitor.history.series(d.id, range: 300, maxPoints: 60), series: "s",
-                                               transform: s.temperatureUnit.convert(fromCelsius:)),
-                      color: TemperatureTint.color(r?.usableValue))
+            ThrottledSparkline(id: d.id, range: 300, maxPoints: 60, unit: s.temperatureUnit, isTemperature: true,
+                               epoch: ThrottledSparkline.epoch(for: monitor.snapshot.timestamp),
+                               colorValue: r?.usableValue, history: monitor.history)
+                .equatable()
                 .frame(width: 90, height: 22)
             statColumn(String(localized: "Min"), f.temperature(stats?.minimum))
             statColumn(String(localized: "Avg"), f.temperature(stats?.average))

@@ -12,7 +12,7 @@ Primeira versão do MacThermal Monitor: monitorização térmica nativa, discret
 - Histórico até 24 h, gráficos comparativos e exportação CSV.
 - Alertas configuráveis com proteção contra repetição.
 - Português de Portugal e inglês; modo claro/escuro; etiquetas de acessibilidade para VoiceOver.
-- Consumo medido no Mac mini M4 Pro: **≈0,5 % de CPU e 34 MB** na barra de menus.
+- Consumo medido no Mac mini M4 Pro: **0,34 % de CPU e 34 MB** na barra de menus (0,48 % em 30 min).
 
 ## Porquê «versão candidata»
 Todos os critérios funcionais foram cumpridos e validados no Mac mini M4 Pro, mas:

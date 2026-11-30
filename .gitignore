@@ -8,3 +8,4 @@ xcuserdata/
 Packages/MacThermalKit/.build/
 Packages/MacThermalKit/.swiftpm/
 dist/
+*.log

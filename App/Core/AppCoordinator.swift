@@ -197,6 +197,17 @@ enum LaunchAtLogin {
     static var isEnabled: Bool { SMAppService.mainApp.status == .enabled }
     static var requiresApproval: Bool { SMAppService.mainApp.status == .requiresApproval }
 
+    /// Estado legível do item de início de sessão (diagnóstico).
+    static var statusDescription: String {
+        switch SMAppService.mainApp.status {
+        case .enabled: return String(localized: "Enabled")
+        case .requiresApproval: return String(localized: "Requires approval in System Settings")
+        case .notRegistered: return String(localized: "Not registered")
+        case .notFound: return String(localized: "Not found (move the app to the Applications folder)")
+        @unknown default: return String(localized: "Unknown")
+        }
+    }
+
     static func set(_ enabled: Bool) throws {
         if enabled {
             try SMAppService.mainApp.register()

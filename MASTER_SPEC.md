@@ -40,7 +40,7 @@ Documento de referência que resume o pedido original (`Docs/Research/original_r
 | 15 | VoiceOver, teclado, contraste, movimento reduzido | 🟡 | Etiquetas e suportes implementados; não testado com VoiceOver ativo |
 | 16 | Ícone original + recursos + ICNS + glifo da barra de menus | ✅ | |
 | 17 | Preferências em 6 categorias, SMAppService | ✅ | |
-| 18 | < 1 % CPU, < 100 MB, sem fugas, sem crescimento | ✅ | Medido: 0,49 %, 34 MB, 0 fugas (barra de menus) |
+| 18 | < 1 % CPU, < 100 MB, sem fugas, sem crescimento | ✅ | Medido: 0,34 % (0,48 % em 30 min), 34 MB, 0 fugas |
 | 19 | Segurança e privacidade | ✅ | SECURITY.md |
 | 20 | Arquitetura modular, protocolos, testes, sem bibliotecas externas | ✅ | |
 | 22 | Universal Binary verificado | ✅ | `lipo`/`file`/`otool` |

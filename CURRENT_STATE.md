@@ -1,0 +1,32 @@
+# Estado atual — MacThermal Monitor
+
+**Última atualização:** 30/11/2026, fim da Fase 7
+**Versão:** 1.0.0 — **versão candidata** (release candidate)
+
+## Fases
+
+| Fase | Estado | Commit |
+|---|---|---|
+| 0 — Auditoria do ambiente | ✅ Xcode 27.0, Swift 6.4, macOS 27.2.1, M4 Pro; só certificado «Apple Development» | `5be9c1e` |
+| 1 — Prova de viabilidade | ✅ SMC (1728 chaves) e IOHID (70 serviços) lidos sem privilégios; CPU/GPU validadas com carga | `5be9c1e` |
+| 2 — Fundação técnica | ✅ pacote MacThermalKit, motor, histórico, alertas, testes | `0a5b6cd` |
+| 3 — Interface | ✅ barra de menus, painel, janela, preferências, ícone | `2bcc42b` |
+| 4 — Funcionalidades complementares | ✅ histórico, gráficos, alertas, CSV, diagnóstico, arranque automático | `2bcc42b` |
+| 5 — Otimização | ✅ 0,34 % CPU / 34 MB na barra de menus; 0 fugas | `847f26b` + final |
+| 6 — Testes finais | ✅ 92 testes automáticos; funcionais, robustez e desempenho (TEST_REPORT) | final |
+| 7 — Distribuição | ✅ Universal Binary, assinatura ad hoc, DMG, SHA-256, instalação verificada · ⬜ notarização | final |
+
+## Entregáveis
+- Projeto: `MacThermalMonitor.xcodeproj` (+ `project.yml`)
+- App: `dist/MacThermal Monitor.app` (também instalada em `/Applications` durante os testes)
+- DMG: `dist/MacThermal_Monitor_v1.0.0_Universal.dmg` + `.sha256`
+
+## Porque é «versão candidata»
+1. Não notarizada (falta certificado Developer ID).
+2. Testes físicos apenas no Mac mini M4 Pro / macOS 27.
+
+## Próximos passos
+Ver ROADMAP.md (1.0.x): notarização, testes noutros Mac, validação dos catálogos M1–M3/M5, menor custo da janela principal.
+
+## Como retomar
+Ler CLAUDE.md. Compilar com `Tools/build_release.sh`; testar com `xcodebuild test …` (BUILD_INSTRUCTIONS.md); traduções com `Tools/Localization/generate_strings.sh`.

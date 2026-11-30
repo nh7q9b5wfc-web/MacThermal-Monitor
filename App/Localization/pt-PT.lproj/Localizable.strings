@@ -1,4 +1,4 @@
-/* MacThermal Monitor — Português (Portugal). Gerado por Tools/Localization/pt_PT_app.py */
+/* MacThermal Monitor — Português (Portugal). Gerado por Tools/Localization/generate_strings.sh */
 "%@ %@ — %@ [%@]" = "%1$@ %2$@ — %3$@ [%4$@]";
 "%@ is at %@ — above the configured limit of %@ since %@." = "%1$@ está a %2$@ — acima do limite configurado de %3$@ desde as %4$@.";
 "%@ reached %@ (limit: %@)." = "%1$@ atingiu %2$@ (limite: %3$@).";
@@ -71,6 +71,7 @@
 "Duplicate of %@" = "Duplicado de %@";
 "E-cores" = "Núcleos E";
 "Edit" = "Edição";
+"Enabled" = "Ativado";
 "English" = "English";
 "Export" = "Exportação";
 "Export CSV…" = "Exportar CSV…";
@@ -120,6 +121,7 @@
 "Light" = "Claro";
 "Limit" = "Limite";
 "Limits per component" = "Limites por componente";
+"Login item status: %@" = "Estado do item de início de sessão: %@";
 "Lowest recorded" = "Mínima registada";
 "MEM" = "MEM";
 "MacThermal Monitor Settings" = "Preferências do MacThermal Monitor";
@@ -159,7 +161,9 @@
 "No temperature sensors available on this Mac." = "Não há sensores de temperatura disponíveis neste Mac.";
 "None (passive cooling)" = "Nenhuma (refrigeração passiva)";
 "Not available on this Mac" = "Não disponível neste Mac";
+"Not found (move the app to the Applications folder)" = "Não encontrado (mova a aplicação para a pasta Aplicações)";
 "Not installed" = "Não instalada";
+"Not registered" = "Não registado";
 "Notifications are disabled for MacThermal Monitor in System Settings." = "As notificações do MacThermal Monitor estão desativadas nas Definições do Sistema.";
 "On MacBooks with a notch, menu bar space is limited: the compact style and fewer indicators help keep them visible. Colors use the alert limits configured in the Alerts tab." = "Nos MacBook com notch, o espaço na barra de menus é limitado: o estilo compacto e menos indicadores ajudam a mantê-los visíveis. As cores usam os limites configurados no separador Alertas.";
 "Open Login Items" = "Abrir Itens de início de sessão";
@@ -188,6 +192,7 @@
 "Remove" = "Remover";
 "Remove from favorites" = "Remover dos favoritos";
 "Repetition control" = "Controlo de repetição";
+"Requires approval in System Settings" = "Requer aprovação nas Definições do Sistema";
 "Rescan sensors" = "Voltar a procurar sensores";
 "Reset all settings to their defaults?" = "Repor todas as preferências nos valores predefinidos?";
 "Reset minimum, maximum and average values" = "Repor os valores mínimo, máximo e médio";

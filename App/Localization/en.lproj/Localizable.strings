@@ -1,4 +1,4 @@
-/* MacThermal Monitor — English (keys are the English text) */
+/* MacThermal Monitor — English (as chaves são o texto inglês) */
 "%@ %@ — %@ [%@]" = "%@ %@ — %@ [%@]";
 "%@ is at %@ — above the configured limit of %@ since %@." = "%@ is at %@ — above the configured limit of %@ since %@.";
 "%@ reached %@ (limit: %@)." = "%@ reached %@ (limit: %@).";
@@ -71,6 +71,7 @@
 "Duplicate of %@" = "Duplicate of %@";
 "E-cores" = "E-cores";
 "Edit" = "Edit";
+"Enabled" = "Enabled";
 "English" = "English";
 "Export" = "Export";
 "Export CSV…" = "Export CSV…";
@@ -120,6 +121,7 @@
 "Light" = "Light";
 "Limit" = "Limit";
 "Limits per component" = "Limits per component";
+"Login item status: %@" = "Login item status: %@";
 "Lowest recorded" = "Lowest recorded";
 "MEM" = "MEM";
 "MacThermal Monitor Settings" = "MacThermal Monitor Settings";
@@ -159,7 +161,9 @@
 "No temperature sensors available on this Mac." = "No temperature sensors available on this Mac.";
 "None (passive cooling)" = "None (passive cooling)";
 "Not available on this Mac" = "Not available on this Mac";
+"Not found (move the app to the Applications folder)" = "Not found (move the app to the Applications folder)";
 "Not installed" = "Not installed";
+"Not registered" = "Not registered";
 "Notifications are disabled for MacThermal Monitor in System Settings." = "Notifications are disabled for MacThermal Monitor in System Settings.";
 "On MacBooks with a notch, menu bar space is limited: the compact style and fewer indicators help keep them visible. Colors use the alert limits configured in the Alerts tab." = "On MacBooks with a notch, menu bar space is limited: the compact style and fewer indicators help keep them visible. Colors use the alert limits configured in the Alerts tab.";
 "Open Login Items" = "Open Login Items";
@@ -188,6 +192,7 @@
 "Remove" = "Remove";
 "Remove from favorites" = "Remove from favorites";
 "Repetition control" = "Repetition control";
+"Requires approval in System Settings" = "Requires approval in System Settings";
 "Rescan sensors" = "Rescan sensors";
 "Reset all settings to their defaults?" = "Reset all settings to their defaults?";
 "Reset minimum, maximum and average values" = "Reset minimum, maximum and average values";

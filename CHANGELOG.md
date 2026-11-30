@@ -19,5 +19,5 @@ Formato baseado em *Keep a Changelog*; versões segundo *Semantic Versioning*.
 - Português de Portugal e inglês.
 - Ícone original, glifo monocromático da barra de menus, DMG com instruções visuais.
 - Ferramenta de linha de comandos `mtsensors`.
-- 89 testes automáticos (Swift Testing + XCTest), incluindo integração com hardware real.
+- 92 testes automáticos (Swift Testing + XCTest), incluindo integração com hardware real e frequência real de atualização.
 - Universal Binary (arm64 + x86_64), macOS 13+.

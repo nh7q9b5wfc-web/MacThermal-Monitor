@@ -70,12 +70,14 @@ struct GeneralSettingsView: View {
     @EnvironmentObject private var store: SettingsStore
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     @State private var launchError: String?
+    @State private var launchStatus = LaunchAtLogin.statusDescription
     @State private var languageChanged = false
 
     var body: some View {
         Form {
             Section {
                 Toggle("Open at login", isOn: Binding(get: { launchAtLogin }, set: setLaunchAtLogin))
+                Text("Login item status: \(launchStatus)").font(.caption).foregroundStyle(.secondary)
                 if LaunchAtLogin.requiresApproval {
                     HStack {
                         Text("Waiting for approval in System Settings › General › Login Items.")
@@ -114,17 +116,28 @@ struct GeneralSettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .onAppear { launchAtLogin = LaunchAtLogin.isEnabled }
+        .onAppear {
+            launchAtLogin = LaunchAtLogin.isEnabled
+            launchStatus = LaunchAtLogin.statusDescription
+        }
     }
 
     private func setLaunchAtLogin(_ on: Bool) {
         do {
             try LaunchAtLogin.set(on)
             launchError = nil
+            // O estado do SMAppService é atualizado de forma assíncrona: reflete já o pedido
+            // e confirma o estado real logo a seguir.
+            launchAtLogin = on
         } catch {
             launchError = String(localized: "Could not change the login item: \(error.localizedDescription)")
+            launchAtLogin = LaunchAtLogin.isEnabled
         }
-        launchAtLogin = LaunchAtLogin.isEnabled
+        launchStatus = LaunchAtLogin.statusDescription
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            launchAtLogin = LaunchAtLogin.isEnabled || LaunchAtLogin.requiresApproval
+            launchStatus = LaunchAtLogin.statusDescription
+        }
     }
 }
 

@@ -134,10 +134,6 @@ struct OverviewCard: View {
         let value = id.flatMap { monitor.snapshot.value($0) }
         let level = ThermalLevel.forTemperature(value, threshold: s.alerts.threshold(for: metric))
         let secondary = secondaryLines(s: s)
-        let points = id.map {
-            ChartData.points(monitor.history.series($0, range: 600, maxPoints: 120), series: "s",
-                             transform: s.temperatureUnit.convert(fromCelsius:))
-        } ?? []
 
         VStack(alignment: .leading, spacing: 8) {
             HStack {
@@ -158,7 +154,15 @@ struct OverviewCard: View {
                     }
                 }
             }
-            Sparkline(points: points, color: TemperatureTint.color(value)).frame(height: 44)
+            Group {
+                if let id {
+                    ThrottledSparkline(id: id, range: 600, maxPoints: 120, unit: s.temperatureUnit, isTemperature: true,
+                                       epoch: ThrottledSparkline.epoch(for: monitor.snapshot.timestamp),
+                                       colorValue: value, history: monitor.history)
+                        .equatable()
+                }
+            }
+            .frame(height: 44)
             if let id, let st = monitor.history.statistics(id) {
                 HStack {
                     Text("Min \(s.formatter.temperature(st.minimum))")

@@ -16,7 +16,7 @@
 | 10 | **macOS 13–26 não testados fisicamente** (apenas compilação com `minos 13.0`). | Possíveis diferenças visuais. | Ver COMPATIBILITY.md. |
 | 11 | **Duas fontes para o SSD** (`TH0x` e `NAND CH0 temp`). | Pequenas diferenças (≈0,5 °C); o indicador «SSD» usa o máximo. | Por desenho. |
 | 12 | Idioma alterado nas preferências só é aplicado **após reiniciar** a app. | — | Botão «Reiniciar agora». |
-| 13 | Com a janela principal aberta, o consumo sobe para ≈2 % de CPU e ≈180 MB (Swift Charts a redesenhar 7 cartões a cada 2 s). Ao fechar, volta a ≈0,4 % e ≈80 MB. | Apenas com a janela visível. | Aceitável; otimização proposta no ROADMAP. |
+| 13 | Com a janela principal aberta, o consumo sobe para ≈2,3 % de CPU e ≈82 MB (SwiftUI a atualizar os cartões a cada 2 s). Ao fechar, volta a ≈0,4 %. | Apenas com a janela visível. | Aceitável; otimização proposta no ROADMAP. |
 | 14 | Os valores podem diferir de outras aplicações de monitorização. | Diferentes sensores e metodologias de média. | O identificador técnico de cada valor é visível em Preferências › Avançadas. |
 
 ## Erros críticos conhecidos
@@ -31,3 +31,6 @@ Nenhum.
 - Separadores das preferências escondidos no menu de excesso da barra de ferramentas — substituídos por controlo segmentado.
 - Leituras fisicamente impossíveis (−3 °C, 2 °C) na CPU/GPU do M4 Pro — filtradas (ver SENSOR_DATABASE).
 - Ícone do volume do DMG removido pela disposição do Finder — aplicado depois.
+- Interruptor «Iniciar automaticamente» mostrava o estado antigo (o SMAppService atualiza de forma assíncrona) — corrigido, com indicação do estado real.
+- Gráficos de períodos curtos ignoravam o histórico restaurado após reinício — corrigido.
+- Agrupamento de milhares em algumas regiões («1 000 RPM») — removido.

@@ -110,6 +110,22 @@ struct HistoryTests {
         #expect(try p.load() == nil)
     }
 
+    @Test func restoredHistoryIsVisibleInShortRanges() throws {
+        let now = Date()
+        let h = HistoryStore()
+        // Sessão anterior: 10 minutos de dados, terminada há 2 minutos.
+        let prevStart = now.timeIntervalSince1970 - 720
+        for i in 0..<300 { h.append(snap(prevStart + Double(i) * 2, ["a": 40])) }
+        let h2 = HistoryStore()
+        h2.restore(h.persistedState(), now: now)
+        // Nova sessão: 30 s de dados.
+        for i in 0..<15 { h2.append(snap(now.timeIntervalSince1970 - 30 + Double(i) * 2, ["a": 50])) }
+        let pts = h2.series("a", range: 900, now: now)
+        #expect(pts.contains { $0.value == 40 }, "Os dados restaurados devem aparecer no gráfico de 15 min")
+        #expect(pts.contains { $0.value == 50 })
+        #expect(pts.contains { $0.value == nil }, "O intervalo entre sessões deve aparecer como lacuna")
+    }
+
     @Test func restoreDiscardsOldData() throws {
         let h = HistoryStore()
         let now = Date()
