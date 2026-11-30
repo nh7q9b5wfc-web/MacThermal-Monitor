@@ -158,12 +158,18 @@ public struct SensorDescriptor: Identifiable, Hashable, Codable, Sendable {
     public var sortIndex: Int
     /// Nota técnica opcional (limitações conhecidas).
     public var note: String?
+    /// Valor exato que o sensor reporta quando está inativo (ex.: 40,0 °C nos núcleos P do M4 Pro
+    /// em repouso). Tratado como "inativo" e não como temperatura.
+    public var inactiveSentinel: Double?
+    /// Limite inferior de plausibilidade (°C). Abaixo dele a leitura é considerada inativa/inválida.
+    public var minimumPlausible: Double?
 
     public init(id: SensorID, kind: SensorKind = .temperature, source: SensorSource,
                 category: SensorCategory, name: String, technicalKey: String,
                 dataType: String? = nil, confidence: SensorConfidence,
                 aggregation: Aggregation = .measured, includeInAggregates: Bool = false,
-                sortIndex: Int = 0, note: String? = nil) {
+                sortIndex: Int = 0, note: String? = nil, inactiveSentinel: Double? = nil,
+                minimumPlausible: Double? = nil) {
         self.id = id
         self.kind = kind
         self.source = source
@@ -176,6 +182,19 @@ public struct SensorDescriptor: Identifiable, Hashable, Codable, Sendable {
         self.includeInAggregates = includeInAggregates
         self.sortIndex = sortIndex
         self.note = note
+        self.inactiveSentinel = inactiveSentinel
+        self.minimumPlausible = minimumPlausible ?? Self.defaultMinimumPlausible(for: category, kind: kind)
+    }
+
+    /// Sensores de die (CPU, GPU, SoC, Neural Engine) não podem estar abaixo de ~10 °C num Mac em
+    /// funcionamento; valores inferiores observados no M4 Pro (0–2,3 °C) correspondem a núcleos
+    /// desligados. Outras categorias (ex.: entrada de ar) não têm este limite.
+    public static func defaultMinimumPlausible(for category: SensorCategory, kind: SensorKind) -> Double? {
+        guard kind == .temperature else { return nil }
+        switch category {
+        case .cpu, .cpuPerformance, .cpuEfficiency, .gpu, .soc, .neuralEngine: return 10
+        default: return nil
+        }
     }
 
     public var unitSymbol: String { kind == .fanSpeed ? "RPM" : "°C" }

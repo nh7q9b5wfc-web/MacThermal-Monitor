@@ -130,3 +130,4 @@
 "range.3600" = "1 hour";
 "range.21600" = "6 hours";
 "range.86400" = "24 hours";
+"sensor.note.m4Floor" = "At idle the SMC reports exactly 40.0 °C for inactive cores on M4; that value is shown as Inactive.";

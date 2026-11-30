@@ -22,6 +22,7 @@ public final class MonitoringEngine {
     private var duplicateDetector = DuplicateDetector()
     private var recovery: [String: (failures: Int, nextAttempt: Date)] = [:]
     private var aggregateGroups: [(category: SensorCategory, members: [SensorID])] = []
+    private var descriptorIndex: [SensorID: SensorDescriptor] = [:]
     private var cachedResults: [String: (time: Date, result: ProviderReadResult)] = [:]
 
     public init(profile: HardwareProfile, providers: [TemperatureProvider], fanProvider: FanProvider?,
@@ -77,6 +78,7 @@ public final class MonitoringEngine {
                        ($1.category, $1.aggregation == .measured ? 1 : 0, $1.sortIndex, $1.name) }
 
         cachedResults.removeAll()
+        descriptorIndex = Dictionary(sensors.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         inventory = SensorInventory(generation: inventory.generation + 1, sensors: sensors, fans: fans,
                                     fanAvailability: availability, providers: statuses, rejected: rejected)
         duplicateDetector = DuplicateDetector()
@@ -199,7 +201,11 @@ public final class MonitoringEngine {
     }
 
     private func classify(id: SensorID, value: Double, now: Date) -> SensorReading {
-        let status = ReadingValidator.status(forTemperature: value)
+        var status = ReadingValidator.status(forTemperature: value)
+        if status == .ok, let d = descriptorIndex[id] {
+            if let sentinel = d.inactiveSentinel, value == sentinel { status = .unavailable }
+            if let floor = d.minimumPlausible, value < floor { status = .unavailable }
+        }
         switch status {
         case .ok:
             lastGood[id] = (value, now)

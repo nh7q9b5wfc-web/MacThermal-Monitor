@@ -130,3 +130,4 @@
 "range.3600" = "1 hora";
 "range.21600" = "6 horas";
 "range.86400" = "24 horas";
+"sensor.note.m4Floor" = "Em repouso, o SMC do M4 reporta exatamente 40,0 °C para núcleos inativos; esse valor é apresentado como Inativo.";

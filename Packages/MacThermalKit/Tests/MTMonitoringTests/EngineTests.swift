@@ -305,3 +305,34 @@ struct CatalogTests {
         if case .unknown = SensorCatalog.classifyHID(name: "Something") {} else { Issue.record("deveria ser desconhecido") }
     }
 }
+
+@Suite("Plausibilidade dos sensores de die")
+struct PlausibilityTests {
+    @Test func m4SentinelAndLowValuesAreInactive() {
+        let smc = MockSMC()
+        smc.setFloat("Tp01", 40.0)   // valor fixo de núcleo inativo (M4)
+        smc.setFloat("Tp05", 2.3)    // lixo de núcleo desligado
+        smc.setFloat("Tp09", 47.25)  // leitura real
+        smc.setFloat("Te05", 42)
+        smc.setFloat("TaLP", 5)      // entrada de ar: 5 °C continua válido
+        let e = MonitoringEngine(profile: Profiles.appleSilicon(4, .pro), providers: [SMCTemperatureProvider(smc: smc)],
+                                 fanProvider: nil, thermalState: { .nominal })
+        e.discover(options: MonitoringOptions())
+        let s = e.sample().snapshot
+        #expect(s.readings[.smc("Tp01")]?.status == .unavailable)
+        #expect(s.readings[.smc("Tp05")]?.status == .unavailable)
+        #expect(s.readings[.smc("Tp09")]?.status == .ok)
+        #expect(s.readings[.smc("TaLP")]?.status == .ok)
+        #expect(s.value(.derived(.cpu, .average)) == (47.25 + 42) / 2)
+    }
+
+    @Test func sentinelOnlyAppliesToM4() {
+        let smc = MockSMC()
+        smc.setFloat("Tp01", 40.0)
+        smc.setFloat("Tp05", 41.0)
+        let e = MonitoringEngine(profile: Profiles.appleSilicon(1, .base), providers: [SMCTemperatureProvider(smc: smc)],
+                                 fanProvider: nil, thermalState: { .nominal })
+        e.discover(options: MonitoringOptions())
+        #expect(e.sample().snapshot.readings[.smc("Tp01")]?.status == .ok)
+    }
+}

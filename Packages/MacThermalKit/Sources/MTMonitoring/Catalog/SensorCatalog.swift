@@ -10,15 +10,17 @@ public struct CatalogEntry: Sendable, Hashable {
     public var index: Int?
     public var aggregate: Bool
     public var note: String?
+    public var inactiveSentinel: Double?
 
     public init(_ key: String, _ category: SensorCategory, _ nameKey: String, index: Int? = nil,
-                aggregate: Bool = false, note: String? = nil) {
+                aggregate: Bool = false, note: String? = nil, inactiveSentinel: Double? = nil) {
         self.key = key
         self.category = category
         self.nameKey = nameKey
         self.index = index
         self.aggregate = aggregate
         self.note = note
+        self.inactiveSentinel = inactiveSentinel
     }
 
     public var localizedName: String {
@@ -81,8 +83,15 @@ public enum SensorCatalog {
         case 4:
             let gpuKeys = (variant == .base ? ["Tg0G", "Tg0H"] : ["Tg1U", "Tg1k"])
                 + ["Tg0K", "Tg0L", "Tg0d", "Tg0e", "Tg0j", "Tg0k"]
+            // M4: em repouso, as chaves dos núcleos P devolvem exatamente 40,0 °C (núcleo inativo),
+            // observado no M4 Pro — ver SENSOR_DATABASE.md.
             list = eCores(["Te05", "Te0S", "Te09", "Te0H"])
-                + pCores(["Tp01", "Tp05", "Tp09", "Tp0D", "Tp0V", "Tp0Y", "Tp0b", "Tp0e"])
+                + pCores(["Tp01", "Tp05", "Tp09", "Tp0D", "Tp0V", "Tp0Y", "Tp0b", "Tp0e"]).map {
+                    var e = $0
+                    e.inactiveSentinel = 40.0
+                    e.note = "sensor.note.m4Floor"
+                    return e
+                }
                 + gpu(gpuKeys)
                 + memory(["Tm0p", "Tm1p", "Tm2p"])
         case 5:

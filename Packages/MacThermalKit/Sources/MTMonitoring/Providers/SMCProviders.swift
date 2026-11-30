@@ -51,7 +51,7 @@ public final class SMCTemperatureProvider: TemperatureProvider {
                     technicalKey: key, dataType: info.type,
                     confidence: SensorCatalog.confidence(for: key, profile: profile),
                     includeInAggregates: entry.aggregate, sortIndex: entry.index ?? 0,
-                    note: entry.note))
+                    note: entry.note.map(L10n.string), inactiveSentinel: entry.inactiveSentinel))
                 keys.append((id, key))
             } else if options.includeUnidentified {
                 guard let v = value, ReadingValidator.isPlausibleTemperature(v), v >= -20, v <= 130 else {
