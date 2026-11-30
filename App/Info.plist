@@ -36,7 +36,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 MacThermal Monitor. Monitorização térmica só de leitura.</string>
+	<string>© 2026 Fernando Costa. Licença MIT. Monitorização térmica só de leitura.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSSupportsAutomaticTermination</key>

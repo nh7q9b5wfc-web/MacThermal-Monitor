@@ -10,11 +10,11 @@
   ✔ assinatura válida após instalação
   ✔ Universal (x86_64 arm64)
 3. Primeira execução com preferências de teste
-  ✔ em execução (PID 19262)
+  ✔ em execução (PID 20257)
   ✔ executa a cópia de /Applications
 4. Encerramento
   ✔ terminou corretamente
-  ✔ histórico gravado ao terminar (4419 bytes)
+  ✔ histórico gravado ao terminar (4342 bytes)
 5. Reabertura e preservação
   ✔ reabriu
   ✔ frequência (5 s) preservada
