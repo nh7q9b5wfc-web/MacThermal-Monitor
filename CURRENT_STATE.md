@@ -7,14 +7,14 @@
 
 | Fase | Estado | Commit |
 |---|---|---|
-| 0 — Auditoria do ambiente | ✅ Xcode 27.0, Swift 6.4, macOS 27.2.1, M4 Pro; só certificado «Apple Development» | `5be9c1e` |
-| 1 — Prova de viabilidade | ✅ SMC (1728 chaves) e IOHID (70 serviços) lidos sem privilégios; CPU/GPU validadas com carga | `5be9c1e` |
-| 2 — Fundação técnica | ✅ pacote MacThermalKit, motor, histórico, alertas, testes | `0a5b6cd` |
-| 3 — Interface | ✅ barra de menus, painel, janela, preferências, ícone | `2bcc42b` |
-| 4 — Funcionalidades complementares | ✅ histórico, gráficos, alertas, CSV, diagnóstico, arranque automático | `2bcc42b` |
-| 5 — Otimização | ✅ 0,34 % CPU / 34 MB na barra de menus; 0 fugas | `847f26b` + final |
-| 6 — Testes finais | ✅ 92 testes automáticos; funcionais, robustez e desempenho (TEST_REPORT) | final |
-| 7 — Distribuição | ✅ Universal Binary, assinatura ad hoc, DMG, SHA-256, instalação verificada · ⬜ notarização | final |
+| 0 — Auditoria do ambiente | ✅ Xcode 27.0, Swift 6.4, macOS 27.2.1, M4 Pro; só certificado «Apple Development» | `898a0be` |
+| 1 — Prova de viabilidade | ✅ SMC (1728 chaves) e IOHID (70 serviços) lidos sem privilégios; CPU/GPU validadas com carga | `898a0be` |
+| 2 — Fundação técnica | ✅ pacote MacThermalKit, motor, histórico, alertas, testes | `35f3a0b` |
+| 3 — Interface | ✅ barra de menus, painel, janela, preferências, ícone | `cc5e5d7` |
+| 4 — Funcionalidades complementares | ✅ histórico, gráficos, alertas, CSV, diagnóstico, arranque automático | `cc5e5d7` |
+| 5 — Otimização | ✅ 0,34 % CPU / 34 MB na barra de menus; 0 fugas | `bc4f688` + `Fase 7` |
+| 6 — Testes finais | ✅ 92 testes automáticos; funcionais, robustez e desempenho (TEST_REPORT) | Fase 7 |
+| 7 — Distribuição | ✅ Universal Binary, assinatura ad hoc, DMG, SHA-256, instalação verificada · ⬜ notarização | Fase 7 |
 
 ## Entregáveis
 - Projeto: `MacThermalMonitor.xcodeproj` (+ `project.yml`)
