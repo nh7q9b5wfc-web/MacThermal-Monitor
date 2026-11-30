@@ -1,5 +1,7 @@
 # Avisos de terceiros — MacThermal Monitor 1.0.0
 
+O MacThermal Monitor é distribuído sob a licença MIT (ver `LICENSE`). Este documento lista as referências e componentes de terceiros.
+
 ## Código de terceiros incorporado
 
 **Nenhum.** A aplicação usa apenas frameworks da Apple (Foundation, AppKit, SwiftUI, Swift Charts, IOKit, UserNotifications, ServiceManagement, Combine). Não há dependências do Swift Package Manager externas.

@@ -49,3 +49,7 @@ Ver [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md).
 ## Distribuição
 
 Assinatura *ad hoc* com hardened runtime. **Não notarizado** (não existe certificado Developer ID neste ambiente). Ver [INSTALLATION.md](INSTALLATION.md).
+
+## Licença
+
+Distribuído sob a [licença MIT](LICENSE). Avisos de terceiros em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
