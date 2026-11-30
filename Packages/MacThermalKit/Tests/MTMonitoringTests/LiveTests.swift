@@ -76,3 +76,24 @@ struct LiveIntegrationTests {
         #expect(snapshots >= 3)
     }
 }
+
+@Suite("Frequência real de atualização", .serialized)
+struct RefreshRateTests {
+    @Test(arguments: [1.0, 2.0])
+    func intervalIsRespected(interval: Double) async {
+        let p = HardwareDetector.detect()
+        let sampler = SensorSampler(makeEngine: { MonitoringEngine.live(profile: p) })
+        await sampler.start(interval: interval, options: MonitoringOptions())
+        var stamps: [Date] = []
+        for await e in sampler.events {
+            if case .snapshot(let s) = e { stamps.append(s.timestamp) }
+            if stamps.count >= 5 { break }
+        }
+        await sampler.stop()
+        let deltas = zip(stamps.dropFirst(), stamps).map { $0.timeIntervalSince($1) }
+        let mean = deltas.reduce(0, +) / Double(deltas.count)
+        print("MEDIÇÃO: intervalo pedido \(interval) s → medido \(String(format: "%.3f", mean)) s")
+        // Tolerância de 10 % (coalescência) + duração da recolha.
+        #expect(abs(mean - interval) < interval * 0.15 + 0.1)
+    }
+}

@@ -1,0 +1,44 @@
+Modelo: Mac mini (2024) [Mac16,11] — Apple M4 Pro
+Arquitetura do processo: x86_64 (Rosetta 2) — macOS 27.2.1 (26B131)
+Fornecedor smc: active — 1728 SMC keys, 273 temperature keys, 21 sensors used, 252 unidentified ignored
+Fornecedor hid: unavailable — Only available on Apple Silicon
+Fornecedor battery: unavailable — No battery installed
+Fornecedor fans: active — 1 fan(s) detected
+
+derived.cpu.avg cpu   50.23 °C  ok CPU — average
+derived.cpu.max cpu   52.11 °C  ok CPU — maximum
+derived.cpuPerformance.avg cpuPerformance       —     unavailable Performance cores — average
+derived.cpuPerformance.max cpuPerformance       —     unavailable Performance cores — maximum
+smc.Tp01 cpuPerformance       —     unavailable CPU P-cluster — sensor 1
+smc.Tp05 cpuPerformance       —     unavailable CPU P-cluster — sensor 2
+smc.Tp09 cpuPerformance       —     unavailable CPU P-cluster — sensor 3
+smc.Tp0D cpuPerformance       —     unavailable CPU P-cluster — sensor 4
+smc.Tp0Y cpuPerformance       —     unavailable CPU P-cluster — sensor 6
+smc.Tp0b cpuPerformance       —     unavailable CPU P-cluster — sensor 7
+smc.Tp0e cpuPerformance       —     unavailable CPU P-cluster — sensor 8
+derived.cpuEfficiency.avg cpuEfficiency   50.23 °C  ok Efficiency cores — average
+derived.cpuEfficiency.max cpuEfficiency   52.11 °C  ok Efficiency cores — maximum
+smc.Te05 cpuEfficiency   48.36 °C  ok CPU E-cluster — sensor 1
+smc.Te0S cpuEfficiency   52.11 °C  ok CPU E-cluster — sensor 2
+derived.gpu.avg gpu   40.72 °C  ok GPU — average
+derived.gpu.max gpu   46.65 °C  ok GPU — maximum
+smc.Tg1U gpu   39.97 °C  ok GPU — sensor 1
+smc.Tg1k gpu   40.03 °C  ok GPU — sensor 2
+smc.Tg0K gpu   39.46 °C  ok GPU — sensor 3
+smc.Tg0L gpu   39.46 °C  ok GPU — sensor 4
+smc.Tg0d gpu   39.99 °C  ok GPU — sensor 5
+smc.Tg0e gpu   39.99 °C  ok GPU — sensor 6
+smc.Tg0j gpu   40.25 °C  ok GPU — sensor 7
+smc.Tg0k gpu   46.65 °C  ok GPU — sensor 8
+derived.memory.avg memory   39.37 °C  ok Memory — average
+derived.memory.max memory   39.50 °C  ok Memory — maximum
+smc.Tm0p memory   39.50 °C  ok Memory — sensor 1
+smc.Tm1p memory   39.23 °C  ok Memory — sensor 2
+smc.TH0x storage   32.12 °C  ok SSD (NAND)
+smc.TW0P wireless   33.13 °C  ok Wi‑Fi / Bluetooth module
+fan.0 fan    1001 RPM  ok Fan 1
+
+Ventoinhas: present
+  Ventoinha 1: 1001 RPM (mín. 1000.0, máx. 4900.0, estado running)
+Estado térmico do macOS: Nominal
+Duração da última recolha: 6.43 ms

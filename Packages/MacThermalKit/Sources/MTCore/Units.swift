@@ -65,9 +65,11 @@ public struct ValueFormatter: Sendable {
     }
 
     public func number(_ v: Double, decimals: Int) -> String {
-        // String(format:locale:) respeita o separador decimal da língua sem criar formatadores.
-        var r = String(format: "%.\(decimals)f", locale: locale, v)
-        if r.hasPrefix("-") && Double(r.replacingOccurrences(of: ",", with: ".")) == 0 { r.removeFirst() } // evita "-0"
+        // Sem agrupamento de milhares (evita "1 000 RPM" e variações de largura); apenas o
+        // separador decimal segue a língua.
+        var r = String(format: "%.\(decimals)f", v)
+        if Double(r) == 0 && r.hasPrefix("-") { r.removeFirst() } // evita "-0"
+        if decimals > 0, let sep = locale.decimalSeparator, sep != "." { r = r.replacingOccurrences(of: ".", with: sep) }
         return r
     }
 }

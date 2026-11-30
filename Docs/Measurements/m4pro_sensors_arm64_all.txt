@@ -1,0 +1,344 @@
+Modelo: Mac mini (2024) [Mac16,11] — Apple M4 Pro
+Arquitetura do processo: arm64 — macOS 27.2.1 (26B131)
+Fornecedor smc: active — 1728 SMC keys, 273 temperature keys, 253 sensors used, 0 unidentified ignored
+Fornecedor hid: active — 70 services, 64 sensors used, 3 excluded (calibration)
+Fornecedor battery: unavailable — No battery installed
+Fornecedor fans: active — 1 fan(s) detected
+
+derived.cpu.avg cpu   50.24 °C  ok CPU — average
+derived.cpu.max cpu   51.66 °C  ok CPU — maximum
+smc.Te04 cpu   43.01 °C  ok SMC sensor Te04
+smc.Te06 cpu   53.12 °C  ok SMC sensor Te06
+smc.Te0R cpu   46.06 °C  ok SMC sensor Te0R
+smc.Te0T cpu   55.97 °C  ok SMC sensor Te0T
+smc.Tex0 cpu   48.09 °C  ok SMC sensor Tex0
+smc.Tex1 cpu   53.12 °C  ok SMC sensor Tex1
+smc.Tex2 cpu   50.04 °C  ok SMC sensor Tex2
+smc.Tex3 cpu   55.97 °C  ok SMC sensor Tex3
+smc.Tp00 cpu       —     unavailable SMC sensor Tp00
+smc.Tp02 cpu       —     unavailable SMC sensor Tp02
+smc.Tp04 cpu       —     unavailable SMC sensor Tp04
+smc.Tp06 cpu       —     unavailable SMC sensor Tp06
+smc.Tp08 cpu       —     unavailable SMC sensor Tp08
+smc.Tp0A cpu       —     unavailable SMC sensor Tp0A
+smc.Tp0C cpu       —     unavailable SMC sensor Tp0C
+smc.Tp0E cpu       —     unavailable SMC sensor Tp0E
+smc.Tp0G cpu       —     unavailable SMC sensor Tp0G
+smc.Tp0H cpu       —     unavailable SMC sensor Tp0H
+smc.Tp0I cpu       —     unavailable SMC sensor Tp0I
+smc.Tp0K cpu       —     unavailable SMC sensor Tp0K
+smc.Tp0L cpu       —     unavailable SMC sensor Tp0L
+smc.Tp0M cpu       —     unavailable SMC sensor Tp0M
+smc.Tp0O cpu       —     unavailable SMC sensor Tp0O
+smc.Tp0P cpu       —     unavailable SMC sensor Tp0P
+smc.Tp0Q cpu       —     unavailable SMC sensor Tp0Q
+smc.Tp0S cpu       —     unavailable SMC sensor Tp0S
+smc.Tp0T cpu       —     unavailable SMC sensor Tp0T
+smc.Tp0U cpu       —     unavailable SMC sensor Tp0U
+smc.Tp0W cpu       —     unavailable SMC sensor Tp0W
+smc.Tp0X cpu       —     unavailable SMC sensor Tp0X
+smc.Tp0a cpu       —     unavailable SMC sensor Tp0a
+smc.Tp0c cpu       —     unavailable SMC sensor Tp0c
+smc.Tp0d cpu       —     unavailable SMC sensor Tp0d
+smc.Tp0f cpu       —     unavailable SMC sensor Tp0f
+smc.Tp0g cpu       —     unavailable SMC sensor Tp0g
+smc.Tp0i cpu       —     unavailable SMC sensor Tp0i
+smc.Tp0k cpu       —     unavailable SMC sensor Tp0k
+smc.Tp0l cpu       —     unavailable SMC sensor Tp0l
+smc.Tp0m cpu       —     unavailable SMC sensor Tp0m
+smc.Tp0n cpu       —     unavailable SMC sensor Tp0n
+smc.Tp0o cpu       —     unavailable SMC sensor Tp0o
+smc.Tp0q cpu       —     unavailable SMC sensor Tp0q
+smc.Tp0t cpu       —     unavailable SMC sensor Tp0t
+smc.Tp0u cpu       —     unavailable SMC sensor Tp0u
+smc.Tp0v cpu       —     unavailable SMC sensor Tp0v
+smc.Tp0w cpu       —     unavailable SMC sensor Tp0w
+smc.Tp1i cpu   41.09 °C  ok SMC sensor Tp1i
+smc.Tp1j cpu   47.39 °C  ok SMC sensor Tp1j
+smc.Tp1k cpu   50.77 °C  ok SMC sensor Tp1k
+smc.Tp1m cpu   40.78 °C  ok SMC sensor Tp1m
+smc.Tp1n cpu   46.28 °C  ok SMC sensor Tp1n
+smc.Tp1o cpu   52.67 °C  ok SMC sensor Tp1o
+smc.Tp1q cpu   40.01 °C  ok SMC sensor Tp1q
+smc.Tp1t cpu   46.31 °C  ok SMC sensor Tp1t
+smc.Tp1u cpu   47.95 °C  ok SMC sensor Tp1u
+smc.Tp1v cpu   40.48 °C  ok SMC sensor Tp1v
+smc.Tp1w cpu   45.98 °C  ok SMC sensor Tp1w
+smc.Tp1x cpu   49.08 °C  ok SMC sensor Tp1x
+smc.Tp1y cpu   40.98 °C  ok SMC sensor Tp1y
+smc.Tp1z cpu   47.28 °C  ok SMC sensor Tp1z
+smc.Tp20 cpu   50.02 °C  ok SMC sensor Tp20
+smc.Tp21 cpu   40.53 °C  ok SMC sensor Tp21
+smc.Tp22 cpu   46.03 °C  ok SMC sensor Tp22
+smc.Tp23 cpu   51.12 °C  ok SMC sensor Tp23
+smc.Tp24 cpu   40.00 °C  ok SMC sensor Tp24
+smc.Tp25 cpu   46.30 °C  ok SMC sensor Tp25
+smc.Tp26 cpu   49.78 °C  ok SMC sensor Tp26
+smc.Tp27 cpu   40.11 °C  ok SMC sensor Tp27
+smc.Tp28 cpu   45.61 °C  ok SMC sensor Tp28
+smc.Tp29 cpu   51.52 °C  ok SMC sensor Tp29
+smc.Tp2A cpu   41.04 °C  ok SMC sensor Tp2A
+smc.Tp2B cpu   47.34 °C  ok SMC sensor Tp2B
+smc.Tp2C cpu   49.41 °C  ok SMC sensor Tp2C
+smc.Tp2D cpu   41.12 °C  ok SMC sensor Tp2D
+smc.Tp2E cpu   46.62 °C  ok SMC sensor Tp2E
+smc.Tp2G cpu   50.62 °C  ok SMC sensor Tp2G
+smc.Tp2I cpu   40.03 °C  ok SMC sensor Tp2I
+smc.Tp2J cpu   46.33 °C  ok SMC sensor Tp2J
+smc.Tp2K cpu   47.91 °C  ok SMC sensor Tp2K
+smc.Tp2L cpu   40.06 °C  ok SMC sensor Tp2L
+smc.Tp2M cpu   45.56 °C  ok SMC sensor Tp2M
+smc.Tp2N cpu   47.56 °C  ok SMC sensor Tp2N
+smc.Tp2O cpu   40.90 °C  ok SMC sensor Tp2O
+smc.Tp2Q cpu   50.10 °C  ok SMC sensor Tp2Q
+smc.Tp2R cpu   51.95 °C  ok SMC sensor Tp2R
+smc.Tp2S cpu   40.92 °C  ok SMC sensor Tp2S
+smc.Tp2T cpu   50.12 °C  ok SMC sensor Tp2T
+smc.Tp2U cpu   52.25 °C  ok SMC sensor Tp2U
+smc.Tp2V cpu   41.40 °C  ok SMC sensor Tp2V
+smc.Tp2W cpu   50.60 °C  ok SMC sensor Tp2W
+smc.Tp2X cpu   53.14 °C  ok SMC sensor Tp2X
+smc.Tpx0 cpu       —     unavailable SMC sensor Tpx0
+smc.Tpx1 cpu       —     unavailable SMC sensor Tpx1
+smc.Tpx2 cpu       —     unavailable SMC sensor Tpx2
+smc.Tpx3 cpu       —     unavailable SMC sensor Tpx3
+smc.Tpx4 cpu       —     unavailable SMC sensor Tpx4
+smc.Tpx5 cpu       —     unavailable SMC sensor Tpx5
+smc.Tpx8 cpu   45.12 °C  ok SMC sensor Tpx8
+smc.Tpx9 cpu   52.67 °C  ok SMC sensor Tpx9
+smc.TpxA cpu   45.40 °C  ok SMC sensor TpxA
+smc.TpxB cpu   53.14 °C  ok SMC sensor TpxB
+smc.TpxC cpu   44.98 °C  ok SMC sensor TpxC
+smc.TpxD cpu   51.52 °C  ok SMC sensor TpxD
+derived.cpuPerformance.avg cpuPerformance       —     unavailable Performance cores — average
+derived.cpuPerformance.max cpuPerformance       —     unavailable Performance cores — maximum
+smc.Tp01 cpuPerformance       —     unavailable CPU P-cluster — sensor 1
+smc.Tp05 cpuPerformance       —     unavailable CPU P-cluster — sensor 2
+smc.Tp09 cpuPerformance       —     unavailable CPU P-cluster — sensor 3
+smc.Tp0D cpuPerformance       —     unavailable CPU P-cluster — sensor 4
+smc.Tp0Y cpuPerformance       —     unavailable CPU P-cluster — sensor 6
+smc.Tp0b cpuPerformance       —     unavailable CPU P-cluster — sensor 7
+smc.Tp0e cpuPerformance       —     unavailable CPU P-cluster — sensor 8
+derived.cpuEfficiency.avg cpuEfficiency   50.24 °C  ok Efficiency cores — average
+derived.cpuEfficiency.max cpuEfficiency   51.66 °C  ok Efficiency cores — maximum
+smc.Te05 cpuEfficiency   48.81 °C  ok CPU E-cluster — sensor 1
+smc.Te0S cpuEfficiency   51.66 °C  ok CPU E-cluster — sensor 2
+derived.gpu.avg gpu   40.92 °C  ok GPU — average
+derived.gpu.max gpu   46.75 °C  ok GPU — maximum
+smc.Tg04 gpu   40.34 °C  ok SMC sensor Tg04
+smc.Tg05 gpu   46.74 °C  ok SMC sensor Tg05
+smc.Tg0R gpu   40.27 °C  ok SMC sensor Tg0R
+smc.Tg0S gpu   46.47 °C  ok SMC sensor Tg0S
+smc.Tg0X gpu   39.83 °C  ok SMC sensor Tg0X
+smc.Tg0Y gpu   46.23 °C  ok SMC sensor Tg0Y
+smc.Tg0y gpu   40.26 °C  ok SMC sensor Tg0y
+smc.Tg0z gpu   46.66 °C  ok SMC sensor Tg0z
+smc.Tg1E gpu   40.52 °C  ok SMC sensor Tg1E
+smc.Tg1F gpu   40.52 °C  ok SMC sensor Tg1F
+smc.Tg1V gpu   46.55 °C  ok SMC sensor Tg1V
+smc.Tg1c gpu   40.39 °C  ok SMC sensor Tg1c
+smc.Tg1d gpu   40.39 °C  ok SMC sensor Tg1d
+smc.Tg1l gpu   46.51 °C  ok SMC sensor Tg1l
+smc.Tg1U gpu   40.15 °C  ok GPU — sensor 1
+smc.Tg1k gpu   40.11 °C  ok GPU — sensor 2
+smc.Tg0K gpu   39.88 °C  ok GPU — sensor 3
+smc.Tg0L gpu   39.88 °C  ok GPU — sensor 4
+smc.Tg0d gpu   40.12 °C  ok GPU — sensor 5
+smc.Tg0e gpu   40.12 °C  ok GPU — sensor 6
+smc.Tg0j gpu   40.35 °C  ok GPU — sensor 7
+smc.Tg0k gpu   46.75 °C  ok GPU — sensor 8
+derived.soc.avg soc   39.56 °C  ok SoC — average
+derived.soc.max soc   41.65 °C  ok SoC — maximum
+hid.PMU tdie1#1 soc   39.25 °C  ok SoC die (PMU) 1 · #1
+hid.PMU tdie1#2 soc   39.65 °C  ok SoC die (PMU) 1 · #2
+hid.PMU tdie1#3 soc   39.65 °C  ok SoC die (PMU) 1 · #3
+hid.PMU tdie2#1 soc   38.61 °C  ok SoC die (PMU) 2 · #1
+hid.PMU tdie2#2 soc   38.69 °C  ok SoC die (PMU) 2 · #2
+hid.PMU tdie2#3 soc   38.37 °C  ok SoC die (PMU) 2 · #3
+hid.PMU tdie3#1 soc   39.89 °C  ok SoC die (PMU) 3 · #1
+hid.PMU tdie3#2 soc   39.81 °C  ok SoC die (PMU) 3 · #2
+hid.PMU tdie3#3 soc   39.73 °C  ok SoC die (PMU) 3 · #3
+hid.PMU tdie4#1 soc   38.93 °C  ok SoC die (PMU) 4 · #1
+hid.PMU tdie4#2 soc   39.41 °C  ok SoC die (PMU) 4 · #2
+hid.PMU tdie4#3 soc   38.77 °C  ok SoC die (PMU) 4 · #3
+hid.PMU tdie5#1 soc   40.21 °C  ok SoC die (PMU) 5 · #1
+hid.PMU tdie5#2 soc   39.25 °C  ok SoC die (PMU) 5 · #2
+hid.PMU tdie5#3 soc   39.73 °C  ok SoC die (PMU) 5 · #3
+hid.PMU tdie6#1 soc   40.37 °C  ok SoC die (PMU) 6 · #1
+hid.PMU tdie6#2 soc   40.45 °C  ok SoC die (PMU) 6 · #2
+hid.PMU tdie6#3 soc   40.37 °C  ok SoC die (PMU) 6 · #3
+hid.PMU tdie7#1 soc   39.81 °C  ok SoC die (PMU) 7 · #1
+hid.PMU tdie7#2 soc   39.57 °C  ok SoC die (PMU) 7 · #2
+hid.PMU tdie7#3 soc   39.81 °C  ok SoC die (PMU) 7 · #3
+hid.PMU tdie8#1 soc   41.65 °C  ok SoC die (PMU) 8 · #1
+hid.PMU tdie8#2 soc   41.57 °C  ok SoC die (PMU) 8 · #2
+hid.PMU tdie8#3 soc   41.25 °C  ok SoC die (PMU) 8 · #3
+hid.PMU tdie9#1 soc   39.41 °C  ok SoC die (PMU) 9 · #1
+hid.PMU tdie9#2 soc   38.85 °C  ok SoC die (PMU) 9 · #2
+hid.PMU tdie9#3 soc   39.17 °C  ok SoC die (PMU) 9 · #3
+hid.PMU tdie10#1 soc   39.41 °C  ok SoC die (PMU) 10 · #1
+hid.PMU tdie10#2 soc   39.57 °C  ok SoC die (PMU) 10 · #2
+hid.PMU tdie10#3 soc   39.33 °C  ok SoC die (PMU) 10 · #3
+hid.PMU tdie11#1 soc   39.17 °C  ok SoC die (PMU) 11 · #1
+hid.PMU tdie11#2 soc   39.33 °C  ok SoC die (PMU) 11 · #2
+hid.PMU tdie11#3 soc   39.25 °C  ok SoC die (PMU) 11 · #3
+hid.PMU tdie12#1 soc   38.85 °C  ok SoC die (PMU) 12 · #1
+hid.PMU tdie12#2 soc   39.33 °C  ok SoC die (PMU) 12 · #2
+hid.PMU tdie12#3 soc   39.57 °C  ok SoC die (PMU) 12 · #3
+hid.PMU tdie13#1 soc   39.41 °C  ok SoC die (PMU) 13 · #1
+hid.PMU tdie13#2 soc   39.25 °C  ok SoC die (PMU) 13 · #2
+hid.PMU tdie13#3 soc   39.57 °C  ok SoC die (PMU) 13 · #3
+hid.PMU tdie14#1 soc   39.33 °C  ok SoC die (PMU) 14 · #1
+hid.PMU tdie14#2 soc   39.17 °C  ok SoC die (PMU) 14 · #2
+hid.PMU tdie14#3 soc   38.85 °C  ok SoC die (PMU) 14 · #3
+derived.memory.avg memory   40.59 °C  ok Memory — average
+derived.memory.max memory   40.59 °C  ok Memory — maximum
+smc.Tm0p memory   40.59 °C  ok Memory — sensor 1
+smc.Tm1p memory   40.59 °C  ok Memory — sensor 2
+derived.storage.avg storage   33.74 °C  ok SSD — average
+derived.storage.max storage   34.00 °C  ok SSD — maximum
+smc.TH0x storage   33.48 °C  ok SSD (NAND)
+hid.NAND CH0 temp#1 storage   34.00 °C  ok SSD (NAND channel 0)
+smc.TW0P wireless   33.75 °C  ok Wi‑Fi / Bluetooth module
+hid.PMU tdev1#1 logicBoard   39.18 °C  ok Board component (PMU) 1 · #1
+hid.PMU tdev1#2 logicBoard   39.06 °C  ok Board component (PMU) 1 · #2
+hid.PMU tdev1#3 logicBoard   38.95 °C  ok Board component (PMU) 1 · #3
+hid.PMU tdev3#1 logicBoard   38.85 °C  ok Board component (PMU) 3 · #1
+hid.PMU tdev3#2 logicBoard   38.63 °C  ok Board component (PMU) 3 · #2
+hid.PMU tdev3#3 logicBoard   38.67 °C  ok Board component (PMU) 3 · #3
+hid.PMU tdev4#1 logicBoard   38.85 °C  ok Board component (PMU) 4 · #1
+hid.PMU tdev4#2 logicBoard   38.85 °C  ok Board component (PMU) 4 · #2
+hid.PMU tdev4#3 logicBoard   38.67 °C  ok Board component (PMU) 4 · #3
+hid.PMU tdev5#1 logicBoard   40.40 °C  ok Board component (PMU) 5 · #1
+hid.PMU tdev5#2 logicBoard   40.46 °C  ok Board component (PMU) 5 · #2
+hid.PMU tdev5#3 logicBoard   40.46 °C  ok Board component (PMU) 5 · #3
+hid.PMU tdev6#1 logicBoard   37.60 °C  ok Board component (PMU) 6 · #1
+hid.PMU tdev6#2 logicBoard   37.31 °C  ok Board component (PMU) 6 · #2
+hid.PMU tdev6#3 logicBoard   37.31 °C  ok Board component (PMU) 6 · #3
+hid.PMU tdev7#1 logicBoard   40.72 °C  ok Board component (PMU) 7 · #1
+hid.PMU tdev7#2 logicBoard   40.46 °C  ok Board component (PMU) 7 · #2
+hid.PMU tdev7#3 logicBoard   40.33 °C  ok Board component (PMU) 7 · #3
+hid.PMU tdev8#1 logicBoard   39.83 °C  ok Board component (PMU) 8 · #1
+hid.PMU tdev8#2 logicBoard   39.72 °C  ok Board component (PMU) 8 · #2
+hid.PMU tdev8#3 logicBoard   40.00 °C  ok Board component (PMU) 8 · #3
+fan.0 fan    1001 RPM  ok Fan 1
+smc.TCMb unidentified   51.66 °C  ok SMC sensor TCMb
+smc.TCMz unidentified   55.97 °C  ok SMC sensor TCMz
+smc.TH0a unidentified   33.48 °C  ok SMC sensor TH0a
+smc.TH0b unidentified   33.44 °C  ok SMC sensor TH0b
+smc.TH0p unidentified   37.31 °C  ok SMC sensor TH0p
+smc.TIED unidentified   38.95 °C  ok SMC sensor TIED
+smc.TMIA unidentified   39.06 °C  ok SMC sensor TMIA
+smc.TMIB unidentified   38.95 °C  ok SMC sensor TMIB
+smc.TMVR unidentified   39.12 °C  ok SMC sensor TMVR
+smc.TNwC unidentified   36.07 °C  ok SMC sensor TNwC
+smc.TPCP unidentified   38.36 °C  ok SMC sensor TPCP
+smc.TPD0 unidentified   39.65 °C  ok SMC sensor TPD0
+smc.TPD1 unidentified   38.61 °C  ok SMC sensor TPD1
+smc.TPD2 unidentified   39.65 °C  ok SMC sensor TPD2
+smc.TPD3 unidentified   39.41 °C  ok SMC sensor TPD3
+smc.TPD4 unidentified   40.05 °C  ok SMC sensor TPD4
+smc.TPD5 unidentified   40.45 °C  ok SMC sensor TPD5
+smc.TPD6 unidentified   40.21 °C  ok SMC sensor TPD6
+smc.TPD7 unidentified   41.49 °C  ok SMC sensor TPD7
+smc.TPD8 unidentified   39.01 °C  ok SMC sensor TPD8
+smc.TPD9 unidentified   39.65 °C  ok SMC sensor TPD9
+smc.TPDA unidentified   39.65 °C  ok SMC sensor TPDA
+smc.TPDB unidentified   40.05 °C  ok SMC sensor TPDB
+smc.TPDC unidentified   39.89 °C  ok SMC sensor TPDC
+smc.TPDD unidentified   39.57 °C  ok SMC sensor TPDD
+smc.TPDE unidentified   39.49 °C  ok SMC sensor TPDE
+smc.TPDG unidentified   39.81 °C  ok SMC sensor TPDG
+smc.TPDX unidentified   41.49 °C  ok SMC sensor TPDX
+smc.TPMP unidentified   39.83 °C  ok SMC sensor TPMP
+smc.TPSD unidentified   32.42 °C  ok SMC sensor TPSD
+smc.TPSP unidentified   38.25 °C  ok SMC sensor TPSP
+smc.TR0Z unidentified   51.82 °C  ok SMC sensor TR0Z
+smc.TR1d unidentified   38.08 °C  ok SMC sensor TR1d
+smc.TR2d unidentified   33.58 °C  ok SMC sensor TR2d
+smc.TRD0 unidentified   36.69 °C  ok SMC sensor TRD0
+smc.TRD1 unidentified   37.73 °C  ok SMC sensor TRD1
+smc.TRD2 unidentified   36.85 °C  ok SMC sensor TRD2
+smc.TRD3 unidentified   36.53 °C  ok SMC sensor TRD3
+smc.TRD4 unidentified   37.73 °C  ok SMC sensor TRD4
+smc.TRD5 unidentified   38.05 °C  ok SMC sensor TRD5
+smc.TRD6 unidentified   38.61 °C  ok SMC sensor TRD6
+smc.TRD7 unidentified   38.29 °C  ok SMC sensor TRD7
+smc.TRD8 unidentified   36.77 °C  ok SMC sensor TRD8
+smc.TRD9 unidentified   36.77 °C  ok SMC sensor TRD9
+smc.TRDA unidentified   37.73 °C  ok SMC sensor TRDA
+smc.TRDB unidentified   37.41 °C  ok SMC sensor TRDB
+smc.TRDC unidentified   37.17 °C  ok SMC sensor TRDC
+smc.TRDD unidentified   37.73 °C  ok SMC sensor TRDD
+smc.TRDE unidentified   36.93 °C  ok SMC sensor TRDE
+smc.TRDG unidentified   36.69 °C  ok SMC sensor TRDG
+smc.TRDX unidentified   38.61 °C  ok SMC sensor TRDX
+smc.TSCE unidentified   39.61 °C  ok SMC sensor TSCE
+smc.TSCW unidentified   40.20 °C  ok SMC sensor TSCW
+smc.TTD0 unidentified   38.21 °C  ok SMC sensor TTD0
+smc.TTD1 unidentified   37.09 °C  ok SMC sensor TTD1
+smc.TTD2 unidentified   37.09 °C  ok SMC sensor TTD2
+smc.TTD3 unidentified   36.77 °C  ok SMC sensor TTD3
+smc.TTD4 unidentified   37.89 °C  ok SMC sensor TTD4
+smc.TTD5 unidentified   39.17 °C  ok SMC sensor TTD5
+smc.TTD6 unidentified   39.09 °C  ok SMC sensor TTD6
+smc.TTD7 unidentified   38.13 °C  ok SMC sensor TTD7
+smc.TTD8 unidentified   36.93 °C  ok SMC sensor TTD8
+smc.TTD9 unidentified   36.61 °C  ok SMC sensor TTD9
+smc.TTDA unidentified   37.01 °C  ok SMC sensor TTDA
+smc.TTDB unidentified   37.49 °C  ok SMC sensor TTDB
+smc.TTDC unidentified   37.65 °C  ok SMC sensor TTDC
+smc.TTDD unidentified   37.65 °C  ok SMC sensor TTDD
+smc.TTDE unidentified   37.65 °C  ok SMC sensor TTDE
+smc.TTDG unidentified   37.73 °C  ok SMC sensor TTDG
+smc.TTDX unidentified   39.17 °C  ok SMC sensor TTDX
+smc.TUVR unidentified   40.46 °C  ok SMC sensor TUVR
+smc.TUVS unidentified   36.62 °C  ok SMC sensor TUVS
+smc.TVA0 unidentified   18.17 °C  ok SMC sensor TVA0
+smc.TVD0 unidentified   51.66 °C  ok SMC sensor TVD0
+smc.TVN0 unidentified   34.45 °C  ok SMC sensor TVN0
+smc.TVS0 unidentified   29.82 °C  ok SMC sensor TVS0
+smc.TVS1 unidentified   29.28 °C  ok SMC sensor TVS1
+smc.Ta01 unidentified    8.20 °C  ok SMC sensor Ta01
+smc.Ta05 unidentified    8.20 °C  ok SMC sensor Ta05
+smc.Ta09 unidentified    8.20 °C  ok SMC sensor Ta09
+smc.Ta0L unidentified    8.20 °C  ok SMC sensor Ta0L
+smc.Ta0P unidentified    8.20 °C  ok SMC sensor Ta0P
+smc.Ta0S unidentified    8.20 °C  ok SMC sensor Ta0S
+smc.Ta0p unidentified   38.73 °C  ok SMC sensor Ta0p
+smc.TfC0 unidentified   36.79 °C  ok SMC sensor TfC0
+smc.TfC1 unidentified   38.82 °C  ok SMC sensor TfC1
+smc.TfC2 unidentified   39.76 °C  ok SMC sensor TfC2
+smc.TfC3 unidentified   38.44 °C  ok SMC sensor TfC3
+smc.TfC4 unidentified   39.26 °C  ok SMC sensor TfC4
+smc.Ts00 unidentified   40.97 °C  ok SMC sensor Ts00
+smc.Ts01 unidentified   40.97 °C  ok SMC sensor Ts01
+smc.Ts02 unidentified   41.31 °C  ok SMC sensor Ts02
+smc.Ts04 unidentified   41.10 °C  ok SMC sensor Ts04
+smc.Ts05 unidentified   41.10 °C  ok SMC sensor Ts05
+smc.Ts06 unidentified   41.33 °C  ok SMC sensor Ts06
+smc.Ts08 unidentified   42.15 °C  ok SMC sensor Ts08
+smc.Ts09 unidentified   42.15 °C  ok SMC sensor Ts09
+smc.Ts0A unidentified   42.92 °C  ok SMC sensor Ts0A
+smc.Ts0C unidentified   39.78 °C  ok SMC sensor Ts0C
+smc.Ts0D unidentified   39.78 °C  ok SMC sensor Ts0D
+smc.Ts0E unidentified   40.38 °C  ok SMC sensor Ts0E
+smc.Ts0G unidentified   39.84 °C  ok SMC sensor Ts0G
+smc.Ts0H unidentified   39.84 °C  ok SMC sensor Ts0H
+smc.Ts0I unidentified   40.41 °C  ok SMC sensor Ts0I
+smc.Ts0K unidentified   40.41 °C  ok SMC sensor Ts0K
+smc.Ts0L unidentified   40.41 °C  ok SMC sensor Ts0L
+smc.Ts0M unidentified   40.67 °C  ok SMC sensor Ts0M
+smc.Ts0O unidentified   40.15 °C  ok SMC sensor Ts0O
+smc.Ts0Q unidentified   40.15 °C  ok SMC sensor Ts0Q
+smc.Ts0R unidentified   40.47 °C  ok SMC sensor Ts0R
+smc.Ts0T unidentified   39.87 °C  ok SMC sensor Ts0T
+smc.Ts0U unidentified   39.87 °C  ok SMC sensor Ts0U
+smc.Ts0W unidentified   40.08 °C  ok SMC sensor Ts0W
+smc.Tsx0 unidentified   42.15 °C  ok SMC sensor Tsx0
+smc.Tsx1 unidentified   42.92 °C  ok SMC sensor Tsx1
+
+Ventoinhas: present
+  Ventoinha 1: 1001 RPM (mín. 1000.0, máx. 4900.0, estado running)
+Estado térmico do macOS: Nominal
+Duração da última recolha: 47.66 ms

@@ -88,11 +88,16 @@ public actor SensorSampler {
         loop?.cancel()
         engine.staleWindow = max(10, interval * 3)
         loop = Task { [weak self] in
+            // Agendamento por prazo absoluto: a duração da recolha não se acumula no período.
+            let clock = ContinuousClock()
+            var deadline = clock.now
             while !Task.isCancelled {
                 guard let self else { return }
                 await self.tick()
                 let i = await self.interval
-                try? await Task.sleep(for: .seconds(i), tolerance: .seconds(i * 0.1))
+                deadline = deadline.advanced(by: .seconds(i))
+                if deadline < clock.now { deadline = clock.now.advanced(by: .seconds(i)) }
+                try? await Task.sleep(until: deadline, tolerance: .seconds(i * 0.1), clock: clock)
             }
         }
     }

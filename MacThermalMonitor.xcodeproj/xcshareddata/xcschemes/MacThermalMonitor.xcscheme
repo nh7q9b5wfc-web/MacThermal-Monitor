@@ -44,6 +44,17 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "848829C434FA4E0E14B65B3F"
+               BuildableName = "MacThermalMonitorTests.xctest"
+               BlueprintName = "MacThermalMonitorTests"
+               ReferencedContainer = "container:MacThermalMonitor.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "MTCoreTests"
                BuildableName = "MTCoreTests"
                BlueprintName = "MTCoreTests"

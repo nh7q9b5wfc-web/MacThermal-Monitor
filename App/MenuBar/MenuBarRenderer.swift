@@ -70,7 +70,7 @@ enum MenuBarRenderer {
                 // bitmap; resolvem-se para sRGB concreto e a cor secundária deriva da principal.
                 let resolvedLabel = NSColor.labelColor.usingColorSpace(.sRGB) ?? .white
                 let primary: NSColor = colored ? resolvedLabel.withAlphaComponent(1) : .black
-                let secondary: NSColor = colored ? resolvedLabel.withAlphaComponent(0.72) : .black
+                let secondary: NSColor = colored ? resolvedLabel.withAlphaComponent(style == .compact ? 0.85 : 0.72) : .black
                 var x: CGFloat = 0
 
                 if appIcon, let icon = NSImage(named: "MenuBarIcon") {
@@ -82,19 +82,24 @@ enum MenuBarRenderer {
                 for (i, (s, l)) in zip(segments, layouts).enumerated() {
                     let valueColor = colored ? (s.level.nsColor ?? primary) : primary
                     if style == .compact {
-                        let topY = height / 2 + 0.5
+                        // Duas linhas calculadas a partir das métricas das fontes (sem sobreposição).
+                        let nameLH = ceil(nameFont.ascender - nameFont.descender)
+                        let valueLH = ceil(valueFont.ascender - valueFont.descender)
+                        let block = nameLH + valueLH - 1
+                        let bottom = max(0, floor((height - block) / 2))
+                        let topY = bottom + valueLH - 1
                         var tx = x + (l.total - ((l.symbol?.size.width ?? 0) + (l.symbol != nil && l.nameW > 0 ? 2 : 0) + l.nameW)) / 2
                         if let sym = l.symbol {
-                            let r = NSRect(x: tx, y: topY + (9 - sym.size.height) / 2, width: sym.size.width, height: sym.size.height)
+                            let r = NSRect(x: tx, y: topY + (nameLH - sym.size.height) / 2, width: sym.size.width, height: sym.size.height)
                             drawTinted(sym, in: r, color: secondary)
                             tx += sym.size.width + 2
                         }
                         if let name = s.name {
-                            (name as NSString).draw(at: NSPoint(x: tx, y: topY - 1),
+                            (name as NSString).draw(at: NSPoint(x: tx, y: topY),
                                                     withAttributes: [.font: nameFont, .foregroundColor: secondary])
                         }
                         let hasTop = l.symbol != nil || s.name != nil
-                        let vy: CGFloat = hasTop ? 1 : (height - valueFont.capHeight) / 2 - 2.5
+                        let vy: CGFloat = hasTop ? bottom : floor((height - valueLH) / 2)
                         let vx = x + l.total - width(s.value, valueFont) - (l.total - l.valueW) / 2
                         (s.value as NSString).draw(at: NSPoint(x: vx, y: vy),
                                                    withAttributes: [.font: valueFont, .foregroundColor: valueColor])

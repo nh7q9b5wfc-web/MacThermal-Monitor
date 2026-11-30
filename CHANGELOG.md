@@ -1,0 +1,23 @@
+# Changelog
+
+Formato baseado em *Keep a Changelog*; versões segundo *Semantic Versioning*.
+
+## [1.0.0] — 2026-11-30 (versão candidata)
+
+### Adicionado
+- Leitura só de leitura do SMC (Intel e Apple Silicon) e dos serviços de temperatura IOHID (Apple Silicon).
+- Catálogo de sensores M1, M2, M3, M4 (validado no M4 Pro), M5 (referência) e Intel.
+- Agregados calculados (média/máximo) por categoria; núcleos P/E separados.
+- Deteção de duplicados, leituras inválidas, sensores inativos, dados desatualizados; recuperação automática.
+- Ventoinhas: atual, mínimo, máximo, alvo, modo, % do máximo, estatísticas e histórico; deteção de Mac sem ventoinhas.
+- Barra de menus personalizável (NSStatusItem): indicadores, ordem por arrastar, estilos detalhado/compacto, cores, unidades, casas decimais, limite de indicadores, só ícone.
+- Painel de acesso rápido com mini-gráficos.
+- Janela principal: visão geral, temperaturas, ventoinhas, histórico, informação do sistema, preferências.
+- Histórico em buffers circulares (nativo, 10 s, 60 s), persistência opcional, exportação CSV.
+- Alertas com histerese, duração mínima, intervalo entre notificações; notificações, som e avisos; alerta do estado térmico do macOS.
+- Preferências: geral (arranque com SMAppService, Dock, aparência, idioma), sensores, barra de menus, alertas, histórico, avançadas (diagnóstico, relatório técnico, reposição).
+- Português de Portugal e inglês.
+- Ícone original, glifo monocromático da barra de menus, DMG com instruções visuais.
+- Ferramenta de linha de comandos `mtsensors`.
+- 89 testes automáticos (Swift Testing + XCTest), incluindo integração com hardware real.
+- Universal Binary (arm64 + x86_64), macOS 13+.

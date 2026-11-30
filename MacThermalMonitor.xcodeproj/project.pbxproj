@@ -20,15 +20,17 @@
 		562FC1AEB43ECC47B3D73C62 /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB0002430DB7BDC7C07D7F4B /* StatusItemController.swift */; };
 		5C9AD0AE8F10E23B19A9A118 /* AlertSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3292A36EC06B9FF59DA641E0 /* AlertSettingsView.swift */; };
 		601CAB4F32A5B3F73FF4E321 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE7112D4B59EB346CC55369 /* AppSettings.swift */; };
+		64DC349DD7EEFD1B433B1172 /* AppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1CFEFCE29E716E2A4E1C707 /* AppTests.swift */; };
 		66573A64271989043AFF4EC4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BE182F591B864B4BD815B920 /* Assets.xcassets */; };
 		7568E64D09924DF950FF480E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F11AFBEA0B807567AA2FF8B /* AppDelegate.swift */; };
 		7B532784EEA9E67E7E301A3D /* MTMonitoring in Frameworks */ = {isa = PBXBuildFile; productRef = C00E8948DB1B67E2029CE84E /* MTMonitoring */; };
-		9197F0ECEC2869D02DB3B5BA /* USER_GUIDE.md in Resources */ = {isa = PBXBuildFile; fileRef = CE07906036E9E0C312BF0EF7 /* USER_GUIDE.md */; };
 		A2E8173497EA3DA28E3BF658 /* SystemInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1FB023A06EAD913B4553026 /* SystemInfoView.swift */; };
 		B06278627FA7E80ADEB245FF /* MenuBarSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6845704AE3B116478558573 /* MenuBarSettingsView.swift */; };
+		B4E317C8E79F9CB60A757245 /* USER_GUIDE.md in Resources */ = {isa = PBXBuildFile; fileRef = 6358D0E88390BF6BA0AA035C /* USER_GUIDE.md */; };
 		C235B1D0902ECCFB48B005F6 /* MTHardware in Frameworks */ = {isa = PBXBuildFile; productRef = DAB094ED40F9A8D52A866AC9 /* MTHardware */; };
 		C549A508F6E2C0FEED15149B /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF880534FDE1979867AC96A9 /* HistoryView.swift */; };
 		D0A709E8F0CC12370C6F9445 /* MTAlerts in Frameworks */ = {isa = PBXBuildFile; productRef = 06CBB18E35295CB778719DB4 /* MTAlerts */; };
+		D9244FA27BA5C709AA623B1B /* MTCore in Frameworks */ = {isa = PBXBuildFile; productRef = D93AEC416779863278B632AA /* MTCore */; };
 		DEFBFAFF12D5C0EF69A21B0B /* DiagnosticsReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDEA65931319CCFB1B5D80E /* DiagnosticsReport.swift */; };
 		E11C2D35594D531EE2FFF151 /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD81217B0AC822B69050EC55 /* PopoverView.swift */; };
 		E3E5EEB205BD8EAE62844E67 /* MonitorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FD2D2E7CC81F6BFF91258A4 /* MonitorStore.swift */; };
@@ -39,17 +41,29 @@
 		FF0BE9EF8DD8583360554306 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14ED5EEE6E39CCD957BBA768 /* AppCoordinator.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		41EE00EEA58DB5B46A0E01A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6B6D457EF893C12F953273BF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7BCC2824DBD3040A22B855E2;
+			remoteInfo = MacThermalMonitor;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		0024CFF89A710841EF9F5F0C /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		02BD579D614CB5E4C7009B0C /* MenuBarRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarRenderer.swift; sourceTree = "<group>"; };
 		0CE7112D4B59EB346CC55369 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		14ED5EEE6E39CCD957BBA768 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
+		21C7F5D93C81280D75262EA2 /* MacThermalMonitorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacThermalMonitorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		23FDD65865A1C41E98596883 /* FansView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FansView.swift; sourceTree = "<group>"; };
 		3292A36EC06B9FF59DA641E0 /* AlertSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertSettingsView.swift; sourceTree = "<group>"; };
 		3F11AFBEA0B807567AA2FF8B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		4A851879BF4A41D28552E152 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		51E173BD1235F5E173469985 /* AdvancedSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsView.swift; sourceTree = "<group>"; };
 		536075865610E9D2EE8D2016 /* MacThermalMonitor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacThermalMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6358D0E88390BF6BA0AA035C /* USER_GUIDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = USER_GUIDE.md; sourceTree = "<group>"; };
 		6FD2D2E7CC81F6BFF91258A4 /* MonitorStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorStore.swift; sourceTree = "<group>"; };
 		6FDEA65931319CCFB1B5D80E /* DiagnosticsReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsReport.swift; sourceTree = "<group>"; };
 		7B7C721C3503D80CF82A0584 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
@@ -59,11 +73,11 @@
 		9C84BF27E471AEE345DB61B1 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		AD81217B0AC822B69050EC55 /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
 		BE182F591B864B4BD815B920 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		CE07906036E9E0C312BF0EF7 /* USER_GUIDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = USER_GUIDE.md; sourceTree = "<group>"; };
 		D83B5A2AAC47E11AF7108BB7 /* Presentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Presentation.swift; sourceTree = "<group>"; };
 		EDCC315A892817D72186F815 /* pt-PT */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "pt-PT.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		EF880534FDE1979867AC96A9 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		EFFAB5F6ABD4E5475ECF54B7 /* MacThermalKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MacThermalKit; path = Packages/MacThermalKit; sourceTree = SOURCE_ROOT; };
+		F1CFEFCE29E716E2A4E1C707 /* AppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTests.swift; sourceTree = "<group>"; };
 		F1FB023A06EAD913B4553026 /* SystemInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemInfoView.swift; sourceTree = "<group>"; };
 		F4FDE22EDF4F8D101633B88B /* AlertCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertCoordinator.swift; sourceTree = "<group>"; };
 		F6845704AE3B116478558573 /* MenuBarSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarSettingsView.swift; sourceTree = "<group>"; };
@@ -83,31 +97,41 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7B2B1D48CDD13A46114C372A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D9244FA27BA5C709AA623B1B /* MTCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		0900DA2CA2563F6DFD793550 /* Docs */ = {
-			isa = PBXGroup;
-			children = (
-				CE07906036E9E0C312BF0EF7 /* USER_GUIDE.md */,
-			);
-			path = Docs;
-			sourceTree = "<group>";
-		};
 		13AFE13495B42A769482B5CB /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				536075865610E9D2EE8D2016 /* MacThermalMonitor.app */,
+				21C7F5D93C81280D75262EA2 /* MacThermalMonitorTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		1C20AC3CE2287411BEAC374C /* AppTests */ = {
+			isa = PBXGroup;
+			children = (
+				F1CFEFCE29E716E2A4E1C707 /* AppTests.swift */,
+			);
+			path = AppTests;
 			sourceTree = "<group>";
 		};
 		1E0A010C44015473F53CCAEC = {
 			isa = PBXGroup;
 			children = (
 				2BF709EA03D59CEFB95226DD /* App */,
-				0900DA2CA2563F6DFD793550 /* Docs */,
 				FA2F8A3A2681FA135D645E6B /* Packages */,
+				5F3F1957B3ED32AF6736D856 /* Tests */,
+				6358D0E88390BF6BA0AA035C /* USER_GUIDE.md */,
 				13AFE13495B42A769482B5CB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -166,6 +190,14 @@
 				D20D96277FA6082F218730CF /* Localizable.strings */,
 			);
 			path = Localization;
+			sourceTree = "<group>";
+		};
+		5F3F1957B3ED32AF6736D856 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				1C20AC3CE2287411BEAC374C /* AppTests */,
+			);
+			path = Tests;
 			sourceTree = "<group>";
 		};
 		6AD4368A46716F0A707AE762 /* Resources */ = {
@@ -242,6 +274,26 @@
 			productReference = 536075865610E9D2EE8D2016 /* MacThermalMonitor.app */;
 			productType = "com.apple.product-type.application";
 		};
+		848829C434FA4E0E14B65B3F /* MacThermalMonitorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01707840CA86819DABF2EE97 /* Build configuration list for PBXNativeTarget "MacThermalMonitorTests" */;
+			buildPhases = (
+				FA12365D2959168AE0D780D3 /* Sources */,
+				7B2B1D48CDD13A46114C372A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E11C25369A70EAB2632B27E6 /* PBXTargetDependency */,
+			);
+			name = MacThermalMonitorTests;
+			packageProductDependencies = (
+				D93AEC416779863278B632AA /* MTCore */,
+			);
+			productName = MacThermalMonitorTests;
+			productReference = 21C7F5D93C81280D75262EA2 /* MacThermalMonitorTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -253,6 +305,9 @@
 				TargetAttributes = {
 					7BCC2824DBD3040A22B855E2 = {
 						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					848829C434FA4E0E14B65B3F = {
 						ProvisioningStyle = Manual;
 					};
 				};
@@ -276,6 +331,7 @@
 			projectRoot = "";
 			targets = (
 				7BCC2824DBD3040A22B855E2 /* MacThermalMonitor */,
+				848829C434FA4E0E14B65B3F /* MacThermalMonitorTests */,
 			);
 		};
 /* End PBXProject section */
@@ -287,7 +343,7 @@
 			files = (
 				66573A64271989043AFF4EC4 /* Assets.xcassets in Resources */,
 				EB7285B4718F7FCDDDC0E64A /* Localizable.strings in Resources */,
-				9197F0ECEC2869D02DB3B5BA /* USER_GUIDE.md in Resources */,
+				B4E317C8E79F9CB60A757245 /* USER_GUIDE.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -323,7 +379,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FA12365D2959168AE0D780D3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64DC349DD7EEFD1B433B1172 /* AppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E11C25369A70EAB2632B27E6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7BCC2824DBD3040A22B855E2 /* MacThermalMonitor */;
+			targetProxy = 41EE00EEA58DB5B46A0E01A7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		D20D96277FA6082F218730CF /* Localizable.strings */ = {
@@ -520,9 +592,58 @@
 			};
 			name = Debug;
 		};
+		DCC2DB416568310048AEE10B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = pt.macthermalmonitor.app.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacThermal Monitor.app/Contents/MacOS/MacThermal Monitor";
+			};
+			name = Debug;
+		};
+		E9CB8CD9E156DA9A107B59C8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = pt.macthermalmonitor.app.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacThermal Monitor.app/Contents/MacOS/MacThermal Monitor";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		01707840CA86819DABF2EE97 /* Build configuration list for PBXNativeTarget "MacThermalMonitorTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DCC2DB416568310048AEE10B /* Debug */,
+				E9CB8CD9E156DA9A107B59C8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		4CD7A0F7D1BFD6FE24DC40B3 /* Build configuration list for PBXProject "MacThermalMonitor" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -566,6 +687,10 @@
 		C00E8948DB1B67E2029CE84E /* MTMonitoring */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MTMonitoring;
+		};
+		D93AEC416779863278B632AA /* MTCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MTCore;
 		};
 		DAB094ED40F9A8D52A866AC9 /* MTHardware */ = {
 			isa = XCSwiftPackageProductDependency;

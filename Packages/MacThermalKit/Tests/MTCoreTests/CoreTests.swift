@@ -25,6 +25,13 @@ struct UnitTests {
         #expect(ValueFormatter(decimals: 0, locale: pt).temperature(-0.2) == "0°C")
     }
 
+    @Test(arguments: ["pt_PT", "en_US", "fr_FR", "de_DE", "en_PT"])
+    func noThousandsGrouping(locale: String) {
+        let l = Locale(identifier: locale)
+        #expect(ValueFormatter(locale: l).rpm(1234) == "1234 RPM")
+        #expect(ValueFormatter(decimals: 1, locale: l).temperature(41.25).hasPrefix("41"))
+    }
+
     @Test func formatterClampsDecimals() {
         #expect(ValueFormatter(decimals: 7).decimals == 2)
         #expect(ValueFormatter(decimals: -1).decimals == 0)

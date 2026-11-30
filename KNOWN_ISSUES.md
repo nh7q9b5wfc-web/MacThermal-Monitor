@@ -1,0 +1,33 @@
+# Problemas e limitações conhecidos — MacThermal Monitor 1.0.0
+
+## Limitações de hardware e de software
+
+| # | Limitação | Impacto | Estado |
+|---|---|---|---|
+| 1 | **Núcleos P no M4/M4 Pro em repouso:** as chaves `Tp…` devolvem exatamente 40,0 °C ou 0–2,3 °C quando os núcleos estão desligados. | Apresentados como «Inativo» e excluídos das médias. Em repouso, a «Temperatura da CPU» reflete apenas os núcleos E ativos. | Tratado; documentado. A regra do valor-sentinela aplica-se a toda a geração M4, mas só foi observada no M4 Pro. |
+| 2 | **Sem package/die global da CPU em Apple Silicon:** não existe uma chave documentada equivalente ao `TCAD` dos Intel. | «Temperatura da CPU» é uma **média calculada** dos núcleos (assinalada como «Média»). | Por desenho. |
+| 3 | **Hotspot da GPU** não é exposto de forma identificável. | Mostrados média e máximo dos sensores de GPU. | Não disponível. |
+| 4 | **Neural Engine, VRM, fonte de alimentação, Thunderbolt** não têm sensores identificáveis no M4 Pro. | Não apresentados (as chaves desconhecidas podem ser vistas como «não identificadas»). | Limitação do hardware/firmware. |
+| 5 | **Sensores IOHID atualizados a cada 10 s** (SoC/PMU, NAND, bateria em Apple Silicon). | O valor do SoC pode ter até 10 s de atraso. | Decisão de eficiência energética (ver PERFORMANCE_REPORT). |
+| 6 | **Interfaces não documentadas** (SMC e IOHID). | Uma atualização do macOS pode tornar sensores indisponíveis. | Mitigado: `dlsym`, verificação em tempo de execução, sem encerramento. |
+| 7 | **Sem App Sandbox** (incompatível com o acesso ao SMC). | Não pode ser distribuída na Mac App Store. | Por desenho. |
+| 8 | **Não notarizada** (sem certificado Developer ID). | Noutros Mac é necessário «Abrir mesmo assim». | Requer certificado. |
+| 9 | **Intel e outros modelos Apple Silicon não testados fisicamente.** | Identificação de sensores baseada em catálogo de referência. | Ver COMPATIBILITY.md. |
+| 10 | **macOS 13–26 não testados fisicamente** (apenas compilação com `minos 13.0`). | Possíveis diferenças visuais. | Ver COMPATIBILITY.md. |
+| 11 | **Duas fontes para o SSD** (`TH0x` e `NAND CH0 temp`). | Pequenas diferenças (≈0,5 °C); o indicador «SSD» usa o máximo. | Por desenho. |
+| 12 | Idioma alterado nas preferências só é aplicado **após reiniciar** a app. | — | Botão «Reiniciar agora». |
+| 13 | Com a janela principal aberta, o consumo sobe para ≈2 % de CPU e ≈180 MB (Swift Charts a redesenhar 7 cartões a cada 2 s). Ao fechar, volta a ≈0,4 % e ≈80 MB. | Apenas com a janela visível. | Aceitável; otimização proposta no ROADMAP. |
+| 14 | Os valores podem diferir de outras aplicações de monitorização. | Diferentes sensores e metodologias de média. | O identificador técnico de cada valor é visível em Preferências › Avançadas. |
+
+## Erros críticos conhecidos
+
+Nenhum.
+
+## Problemas corrigidos durante o desenvolvimento
+
+- Ciclo de redesenho da barra de menus por observação KVO de `effectiveAppearance` (95 % de CPU) — corrigido.
+- Nomes quase invisíveis na barra de menus com aparência *vibrant* — corrigido (cores resolvidas para sRGB).
+- Painel rápido a abrir parcialmente fora do ecrã — corrigido (tamanho calculado antes de mostrar).
+- Separadores das preferências escondidos no menu de excesso da barra de ferramentas — substituídos por controlo segmentado.
+- Leituras fisicamente impossíveis (−3 °C, 2 °C) na CPU/GPU do M4 Pro — filtradas (ver SENSOR_DATABASE).
+- Ícone do volume do DMG removido pela disposição do Finder — aplicado depois.

@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "MTMonitoring", targets: ["MTMonitoring"]),
         .library(name: "MTHistory", targets: ["MTHistory"]),
         .library(name: "MTAlerts", targets: ["MTAlerts"]),
+        .executable(name: "mtsensors", targets: ["mtsensors"]),
     ],
     targets: [
         // Modelos, unidades, formatação e localização partilhada.
@@ -42,6 +43,11 @@ let package = Package(
         .target(
             name: "MTAlerts",
             dependencies: ["MTCore"]
+        ),
+        // Ferramenta de diagnóstico em linha de comandos (só leitura).
+        .executableTarget(
+            name: "mtsensors",
+            dependencies: ["MTCore", "MTHardware", "MTMonitoring"]
         ),
         .testTarget(name: "MTCoreTests", dependencies: ["MTCore"]),
         .testTarget(name: "MTHardwareTests", dependencies: ["MTHardware"]),

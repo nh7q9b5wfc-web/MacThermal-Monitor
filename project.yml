@@ -25,7 +25,7 @@ targets:
       - path: App
         excludes:
           - "Info.plist"
-      - path: Docs/USER_GUIDE.md
+      - path: USER_GUIDE.md
         buildPhase: resources
         optional: true
     dependencies:
@@ -63,6 +63,24 @@ targets:
           ARCHS: "arm64 x86_64"
           SWIFT_OPTIMIZATION_LEVEL: "-O"
           DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+  MacThermalMonitorTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/AppTests
+    dependencies:
+      - target: MacThermalMonitor
+      - package: MacThermalKit
+        product: MTCore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: pt.macthermalmonitor.app.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/MacThermal Monitor.app/Contents/MacOS/MacThermal Monitor"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        SWIFT_VERSION: "6.0"
 schemes:
   MacThermalMonitor:
     build:
@@ -73,6 +91,7 @@ schemes:
     test:
       config: Debug
       targets:
+        - MacThermalMonitorTests
         - package: MacThermalKit/MTCoreTests
         - package: MacThermalKit/MTHardwareTests
         - package: MacThermalKit/MTMonitoringTests

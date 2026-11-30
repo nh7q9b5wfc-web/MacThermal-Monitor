@@ -1,0 +1,112 @@
+Modelo: Mac mini (2024) [Mac16,11] — Apple M4 Pro
+Arquitetura do processo: arm64 — macOS 27.2.1 (26B131)
+Fornecedor smc: active — 1728 SMC keys, 273 temperature keys, 21 sensors used, 252 unidentified ignored
+Fornecedor hid: active — 70 services, 64 sensors used, 3 excluded (calibration)
+Fornecedor battery: unavailable — No battery installed
+Fornecedor fans: active — 1 fan(s) detected
+
+derived.cpu.avg cpu   50.55 °C  ok CPU — average
+derived.cpu.max cpu   52.04 °C  ok CPU — maximum
+derived.cpuPerformance.avg cpuPerformance       —     unavailable Performance cores — average
+derived.cpuPerformance.max cpuPerformance       —     unavailable Performance cores — maximum
+smc.Tp01 cpuPerformance       —     unavailable CPU P-cluster — sensor 1
+smc.Tp05 cpuPerformance       —     unavailable CPU P-cluster — sensor 2
+smc.Tp09 cpuPerformance       —     unavailable CPU P-cluster — sensor 3
+smc.Tp0D cpuPerformance       —     unavailable CPU P-cluster — sensor 4
+smc.Tp0Y cpuPerformance       —     unavailable CPU P-cluster — sensor 6
+smc.Tp0b cpuPerformance       —     unavailable CPU P-cluster — sensor 7
+smc.Tp0e cpuPerformance       —     unavailable CPU P-cluster — sensor 8
+derived.cpuEfficiency.avg cpuEfficiency   50.55 °C  ok Efficiency cores — average
+derived.cpuEfficiency.max cpuEfficiency   52.04 °C  ok Efficiency cores — maximum
+smc.Te05 cpuEfficiency   49.07 °C  ok CPU E-cluster — sensor 1
+smc.Te0S cpuEfficiency   52.04 °C  ok CPU E-cluster — sensor 2
+derived.gpu.avg gpu   41.10 °C  ok GPU — average
+derived.gpu.max gpu   46.91 °C  ok GPU — maximum
+smc.Tg1U gpu   40.32 °C  ok GPU — sensor 1
+smc.Tg1k gpu   40.28 °C  ok GPU — sensor 2
+smc.Tg0K gpu   40.11 °C  ok GPU — sensor 3
+smc.Tg0L gpu   40.11 °C  ok GPU — sensor 4
+smc.Tg0d gpu   40.28 °C  ok GPU — sensor 5
+smc.Tg0e gpu   40.28 °C  ok GPU — sensor 6
+smc.Tg0j gpu   40.51 °C  ok GPU — sensor 7
+smc.Tg0k gpu   46.91 °C  ok GPU — sensor 8
+derived.soc.avg soc   40.19 °C  ok SoC — average
+derived.soc.max soc   42.61 °C  ok SoC — maximum
+hid.PMU tdie1#1 soc   40.37 °C  ok SoC die (PMU) 1 · #1
+hid.PMU tdie1#2 soc   40.45 °C  ok SoC die (PMU) 1 · #2
+hid.PMU tdie1#3 soc   40.85 °C  ok SoC die (PMU) 1 · #3
+hid.PMU tdie2#1 soc   39.33 °C  ok SoC die (PMU) 2 · #1
+hid.PMU tdie2#2 soc   39.41 °C  ok SoC die (PMU) 2 · #2
+hid.PMU tdie2#3 soc   39.25 °C  ok SoC die (PMU) 2 · #3
+hid.PMU tdie3#1 soc   40.69 °C  ok SoC die (PMU) 3 · #1
+hid.PMU tdie3#2 soc   40.53 °C  ok SoC die (PMU) 3 · #2
+hid.PMU tdie3#3 soc   40.45 °C  ok SoC die (PMU) 3 · #3
+hid.PMU tdie4#1 soc   40.05 °C  ok SoC die (PMU) 4 · #1
+hid.PMU tdie4#2 soc   39.97 °C  ok SoC die (PMU) 4 · #2
+hid.PMU tdie4#3 soc   39.33 °C  ok SoC die (PMU) 4 · #3
+hid.PMU tdie5#1 soc   40.21 °C  ok SoC die (PMU) 5 · #1
+hid.PMU tdie5#2 soc   40.05 °C  ok SoC die (PMU) 5 · #2
+hid.PMU tdie5#3 soc   40.13 °C  ok SoC die (PMU) 5 · #3
+hid.PMU tdie6#1 soc   40.61 °C  ok SoC die (PMU) 6 · #1
+hid.PMU tdie6#2 soc   41.49 °C  ok SoC die (PMU) 6 · #2
+hid.PMU tdie6#3 soc   40.53 °C  ok SoC die (PMU) 6 · #3
+hid.PMU tdie7#1 soc   40.21 °C  ok SoC die (PMU) 7 · #1
+hid.PMU tdie7#2 soc   40.61 °C  ok SoC die (PMU) 7 · #2
+hid.PMU tdie7#3 soc   40.61 °C  ok SoC die (PMU) 7 · #3
+hid.PMU tdie8#1 soc   42.13 °C  ok SoC die (PMU) 8 · #1
+hid.PMU tdie8#2 soc   42.29 °C  ok SoC die (PMU) 8 · #2
+hid.PMU tdie8#3 soc   42.61 °C  ok SoC die (PMU) 8 · #3
+hid.PMU tdie9#1 soc   39.73 °C  ok SoC die (PMU) 9 · #1
+hid.PMU tdie9#2 soc   39.81 °C  ok SoC die (PMU) 9 · #2
+hid.PMU tdie9#3 soc   39.49 °C  ok SoC die (PMU) 9 · #3
+hid.PMU tdie10#1 soc   39.89 °C  ok SoC die (PMU) 10 · #1
+hid.PMU tdie10#2 soc   40.05 °C  ok SoC die (PMU) 10 · #2
+hid.PMU tdie10#3 soc   40.13 °C  ok SoC die (PMU) 10 · #3
+hid.PMU tdie11#1 soc   39.49 °C  ok SoC die (PMU) 11 · #1
+hid.PMU tdie11#2 soc   39.89 °C  ok SoC die (PMU) 11 · #2
+hid.PMU tdie11#3 soc   39.57 °C  ok SoC die (PMU) 11 · #3
+hid.PMU tdie12#1 soc   39.57 °C  ok SoC die (PMU) 12 · #1
+hid.PMU tdie12#2 soc   39.65 °C  ok SoC die (PMU) 12 · #2
+hid.PMU tdie12#3 soc   39.65 °C  ok SoC die (PMU) 12 · #3
+hid.PMU tdie13#1 soc   39.81 °C  ok SoC die (PMU) 13 · #1
+hid.PMU tdie13#2 soc   40.05 °C  ok SoC die (PMU) 13 · #2
+hid.PMU tdie13#3 soc   39.41 °C  ok SoC die (PMU) 13 · #3
+hid.PMU tdie14#1 soc   39.65 °C  ok SoC die (PMU) 14 · #1
+hid.PMU tdie14#2 soc   39.89 °C  ok SoC die (PMU) 14 · #2
+hid.PMU tdie14#3 soc   40.13 °C  ok SoC die (PMU) 14 · #3
+derived.memory.avg memory   40.52 °C  ok Memory — average
+derived.memory.max memory   40.59 °C  ok Memory — maximum
+smc.Tm0p memory   40.46 °C  ok Memory — sensor 1
+smc.Tm1p memory   40.59 °C  ok Memory — sensor 2
+derived.storage.avg storage   33.70 °C  ok SSD — average
+derived.storage.max storage   34.00 °C  ok SSD — maximum
+smc.TH0x storage   33.41 °C  ok SSD (NAND)
+hid.NAND CH0 temp#1 storage   34.00 °C  ok SSD (NAND channel 0)
+smc.TW0P wireless   33.84 °C  ok Wi‑Fi / Bluetooth module
+hid.PMU tdev1#1 logicBoard   39.67 °C  ok Board component (PMU) 1 · #1
+hid.PMU tdev1#2 logicBoard   39.67 °C  ok Board component (PMU) 1 · #2
+hid.PMU tdev1#3 logicBoard   39.45 °C  ok Board component (PMU) 1 · #3
+hid.PMU tdev3#1 logicBoard   38.12 °C  ok Board component (PMU) 3 · #1
+hid.PMU tdev3#2 logicBoard   38.73 °C  ok Board component (PMU) 3 · #2
+hid.PMU tdev3#3 logicBoard   38.56 °C  ok Board component (PMU) 3 · #3
+hid.PMU tdev4#1 logicBoard   38.78 °C  ok Board component (PMU) 4 · #1
+hid.PMU tdev4#2 logicBoard   39.06 °C  ok Board component (PMU) 4 · #2
+hid.PMU tdev4#3 logicBoard   38.95 °C  ok Board component (PMU) 4 · #3
+hid.PMU tdev5#1 logicBoard   40.65 °C  ok Board component (PMU) 5 · #1
+hid.PMU tdev5#2 logicBoard   40.26 °C  ok Board component (PMU) 5 · #2
+hid.PMU tdev5#3 logicBoard   40.13 °C  ok Board component (PMU) 5 · #3
+hid.PMU tdev6#1 logicBoard   37.09 °C  ok Board component (PMU) 6 · #1
+hid.PMU tdev6#2 logicBoard   37.02 °C  ok Board component (PMU) 6 · #2
+hid.PMU tdev6#3 logicBoard   37.20 °C  ok Board component (PMU) 6 · #3
+hid.PMU tdev7#1 logicBoard   40.99 °C  ok Board component (PMU) 7 · #1
+hid.PMU tdev7#2 logicBoard   41.44 °C  ok Board component (PMU) 7 · #2
+hid.PMU tdev7#3 logicBoard   41.12 °C  ok Board component (PMU) 7 · #3
+hid.PMU tdev8#1 logicBoard   39.61 °C  ok Board component (PMU) 8 · #1
+hid.PMU tdev8#2 logicBoard   39.72 °C  ok Board component (PMU) 8 · #2
+hid.PMU tdev8#3 logicBoard   39.55 °C  ok Board component (PMU) 8 · #3
+fan.0 fan    1000 RPM  ok Fan 1
+
+Ventoinhas: present
+  Ventoinha 1: 1000 RPM (mín. 1000.0, máx. 4900.0, estado running)
+Estado térmico do macOS: Nominal
+Duração da última recolha: 7.51 ms
