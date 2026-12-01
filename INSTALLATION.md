@@ -1,4 +1,4 @@
-# Instalação — MacThermal Monitor 1.0.0
+# Instalação — MacThermal Monitor 1.0.1
 
 ## Requisitos
 - macOS 13 Ventura ou posterior.
@@ -9,9 +9,9 @@
 
 1. Verifique a integridade (opcional):
    ```bash
-   shasum -a 256 -c MacThermal_Monitor_v1.0.0_Universal.dmg.sha256
+   shasum -a 256 -c MacThermal_Monitor_v1.0.1_Universal.dmg.sha256
    ```
-2. Abra `MacThermal_Monitor_v1.0.0_Universal.dmg`.
+2. Abra `MacThermal_Monitor_v1.0.1_Universal.dmg`.
 3. Arraste **MacThermal Monitor** para **Aplicações**.
 4. Ejete o disco e abra a app a partir de Aplicações.
 

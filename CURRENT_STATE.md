@@ -1,7 +1,7 @@
 # Estado atual — MacThermal Monitor
 
-**Última atualização:** 30/11/2026, fim da Fase 7
-**Versão:** 1.0.0 — **versão candidata** (release candidate)
+**Última atualização:** 01/12/2026 — versão 1.0.1 publicada
+**Versão:** 1.0.1 — **versão candidata** (release candidate)
 
 ## Fases
 
@@ -19,7 +19,11 @@
 ## Entregáveis
 - Projeto: `MacThermalMonitor.xcodeproj` (+ `project.yml`)
 - App: `dist/MacThermal Monitor.app` (também instalada em `/Applications` durante os testes)
-- DMG: `dist/MacThermal_Monitor_v1.0.0_Universal.dmg` + `.sha256`
+- DMG: `dist/MacThermal_Monitor_v1.0.1_Universal.dmg` + `.sha256`
+- GitHub: https://github.com/nh7q9b5wfc-web/MacThermal-Monitor (Releases v1.0.0 e v1.0.1, pré-lançamento)
+
+## 1.0.1 (01/12/2026)
+Corrigida a temperatura da GPU a aparecer e desaparecer (GPU do M4 Pro desligada em repouso → valores-sentinela do SMC). Ver CHANGELOG.md e KNOWN_ISSUES.md (#15). Registo de diagnóstico: CLAUDE.md › Diagnóstico.
 
 ## Porque é «versão candidata»
 1. Não notarizada (falta certificado Developer ID).

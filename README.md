@@ -2,7 +2,7 @@
 
 Aplicação nativa para macOS que monitoriza, em tempo real e **apenas em modo de leitura**, as temperaturas dos componentes internos do Mac e a velocidade das ventoinhas. Funciona na barra de menus e numa janela com informação detalhada.
 
-- **Versão:** 1.0.0 (versão candidata — ver [CURRENT_STATE.md](CURRENT_STATE.md))
+- **Versão:** 1.0.1 (versão candidata — ver [CURRENT_STATE.md](CURRENT_STATE.md))
 - **Plataforma:** macOS 13 Ventura ou posterior · Universal Binary (arm64 + x86_64)
 - **Idiomas:** Português de Portugal (principal) e inglês
 - **Validado fisicamente em:** Mac mini M4 Pro (Mac16,11), macOS 27.2.1

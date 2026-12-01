@@ -1,4 +1,4 @@
-# Manual de utilização — MacThermal Monitor 1.0.0
+# Manual de utilização — MacThermal Monitor 1.0.1
 
 O MacThermal Monitor mostra, em tempo real, as temperaturas dos componentes internos do seu Mac e a velocidade das ventoinhas. Funciona discretamente na barra de menus e tem uma janela com informação detalhada.
 
@@ -8,9 +8,9 @@ O MacThermal Monitor mostra, em tempo real, as temperaturas dos componentes inte
 
 ## 1. Instalação
 
-1. Abra o ficheiro `MacThermal_Monitor_v1.0.0_Universal.dmg`.
+1. Abra o ficheiro `MacThermal_Monitor_v1.0.1_Universal.dmg`.
 2. Arraste o ícone **MacThermal Monitor** para a pasta **Aplicações**.
-3. Ejete o disco «MacThermal Monitor 1.0.0».
+3. Ejete o disco «MacThermal Monitor 1.0.1».
 4. Abra a aplicação a partir da pasta Aplicações ou do Launchpad.
 
 ### Primeira abertura num Mac diferente

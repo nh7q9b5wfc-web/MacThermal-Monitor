@@ -6,7 +6,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-VERSION="1.0.0"
+VERSION="1.0.1"
 APP_NAME="MacThermal Monitor"
 DMG_NAME="MacThermal_Monitor_v${VERSION}_Universal.dmg"
 DERIVED="$ROOT/build/DerivedData"

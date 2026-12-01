@@ -4,8 +4,8 @@
 # Uso: Tools/qa_install_test.sh
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DMG="$ROOT/dist/MacThermal_Monitor_v1.0.0_Universal.dmg"
-VOL="/Volumes/MacThermal Monitor 1.0.0"
+DMG="$ROOT/dist/MacThermal_Monitor_v1.0.1_Universal.dmg"
+VOL="/Volumes/MacThermal Monitor 1.0.1"
 APP="/Applications/MacThermal Monitor.app"
 BID="pt.macthermalmonitor.app"
 HIST="$HOME/Library/Application Support/MacThermal Monitor/history.plist"

@@ -2,7 +2,7 @@
 
 Formato baseado em *Keep a Changelog*; versões segundo *Semantic Versioning*.
 
-## [Por publicar]
+## [1.0.1] — 2026-12-01 (versão candidata)
 
 ### Corrigido
 - Temperatura da GPU (e outros valores calculados) alternava entre um valor e «—», com o gráfico cortado: no M4 Pro, a GPU desliga-se em repouso e o SMC devolve então valores fixos impossíveis. A média/máximo passam a mostrar a última leitura real durante 60 s (marcada com a hora) e depois «Em repouso»; interrupções ≤ 60 s já não cortam os gráficos.

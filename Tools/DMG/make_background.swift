@@ -3,7 +3,7 @@
 import AppKit
 
 let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "."
-let version = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "1.0.0"
+let version = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "1.0.1"
 
 func render(scale: CGFloat, name: String) {
     let w = 640 * scale, h = 400 * scale
