@@ -67,6 +67,7 @@ public actor SensorSampler {
     public func pause() {
         loop?.cancel()
         loop = nil
+        lastTick = nil
     }
 
     public func resume() {
@@ -102,7 +103,16 @@ public actor SensorSampler {
         }
     }
 
+    private var lastTick: ContinuousClock.Instant?
+
     private func tick() {
+        // Deteta atrasos do temporizador (ex.: App Nap, sistema sobrecarregado).
+        let nowInstant = ContinuousClock.now
+        if let last = lastTick {
+            let gap = (nowInstant - last) / .seconds(1)
+            if gap > interval * 2.5 { engineLog.notice("Recolha atrasada: \(String(format: "%.1f", gap), privacy: .public) s (intervalo \(String(format: "%.1f", self.interval), privacy: .public) s)") }
+        }
+        lastTick = nowInstant
         let result = engine.sample()
         if result.inventoryChanged { continuation.yield(.inventory(engine.inventory)) }
         sink?(result.snapshot)

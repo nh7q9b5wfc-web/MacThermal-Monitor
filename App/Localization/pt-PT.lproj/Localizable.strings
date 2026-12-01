@@ -107,6 +107,7 @@
 "History is kept in fixed-size circular buffers (native resolution, 10-second and 1-minute averages), so it never grows indefinitely. Saved files contain only sensor values, stored locally on this Mac." = "O histórico é guardado em buffers circulares de dimensão fixa (resolução nativa e médias de 10 segundos e de 1 minuto), pelo que nunca cresce indefinidamente. Os ficheiros guardados contêm apenas valores dos sensores e ficam apenas neste Mac.";
 "Hysteresis: %@%@" = "Histerese: %1$@%2$@";
 "Identification" = "Identificação";
+"Idle — sensors inactive" = "Em repouso — sensores inativos";
 "Include unidentified sensors" = "Incluir sensores não identificados";
 "Indicative colors (warning/limit)" = "Cores indicativas (aviso/limite)";
 "Indicators" = "Indicadores";
@@ -117,6 +118,7 @@
 "Keep history between sessions" = "Manter o histórico entre sessões";
 "Key" = "Chave";
 "Language" = "Idioma";
+"Last reading at %@" = "Última leitura às %@";
 "Last saved" = "Última gravação";
 "Light" = "Claro";
 "Limit" = "Limite";
@@ -244,7 +246,9 @@
 "Temperature unit" = "Unidade de temperatura";
 "Temperatures" = "Temperaturas";
 "The System Management Controller did not report the number of fans. See System information for details." = "O System Management Controller não indicou o número de ventoinhas. Consulte a Informação do sistema para mais detalhes.";
+"The component is idle and its sensors are not measuring (for example, the GPU or performance cores switched off)." = "O componente está em repouso e os sensores não estão a medir (por exemplo, a GPU ou os núcleos de desempenho desligados).";
 "The new language is applied after restarting the app." = "O novo idioma é aplicado depois de reiniciar a aplicação.";
+"The sensors of this component are not reporting right now (for example, the GPU switches off when idle). The last real reading is shown." = "Os sensores deste componente não estão a medir neste momento (por exemplo, a GPU desliga-se quando está parada). É mostrada a última leitura real.";
 "Thermal state" = "Estado térmico";
 "Thermal state (macOS)" = "Estado térmico (macOS)";
 "Thermal state: %@" = "Estado térmico: %@";

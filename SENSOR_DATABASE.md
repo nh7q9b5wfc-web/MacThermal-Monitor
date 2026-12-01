@@ -39,6 +39,7 @@ Os sensores `inferred`/`unidentified` só aparecem com **Preferências › Senso
 | Valor-sentinela `40,0 °C` exato | Inativo — chaves `Tp…` dos núcleos P na geração M4 (ver abaixo) |
 | Valores idênticos persistentes | Duplicado (≥ 10 leituras iguais com ≥ 2 variações) → excluído das médias |
 | Falha de leitura | «Desatualizado» até max(10 s, 3 × intervalo), depois «Falha de comunicação» |
+| Agregado sem leituras válidas (ex.: GPU em repouso) | Mantém a última leitura **real** da média/máximo como «Desatualizado» (com a hora da medição) durante 60 s; depois «Em repouso — sensores inativos». Nos gráficos, interrupções ≤ 60 s não cortam a linha; o histórico e o CSV só contêm medições reais. |
 | Ventoinhas 0…20 000 RPM | 0 = parada (válido) |
 
 ## Apple Silicon
@@ -99,7 +100,7 @@ Teste: 10 amostras em repouso e 20 sob carga (12 processos `yes` para CPU; kerne
 |---|---|---|
 | CPU P | `Tp01 Tp05 Tp09 Tp0D Tp0Y Tp0b Tp0e` | +6 a +19 °C sob carga de CPU; em repouso devolvem exatamente 40,00 °C ou 0–2,3 °C (inativo). `Tp0V` não existe neste modelo. |
 | CPU E | `Te05 Te0S` | +5 °C sob carga. `Te09`, `Te0H` não existem. |
-| GPU | `Tg1U Tg1k Tg0K Tg0L Tg0d Tg0e Tg0j Tg0k` | +18 a +21 °C sob carga de GPU. Pares `Tg0K=Tg0L`, `Tg0d=Tg0e` frequentemente idênticos (detetor de duplicados). |
+| GPU | `Tg1U Tg1k Tg0K Tg0L Tg0d Tg0e Tg0j Tg0k` | +18 a +21 °C sob carga de GPU. Pares `Tg0K=Tg0L`, `Tg0d=Tg0e` frequentemente idênticos (detetor de duplicados). **Com a GPU desligada em repouso (power-gating)**, todas as chaves devolvem ao mesmo tempo valores fixos impossíveis — `Tg0K`/`Tg0L`/`Tg0d`/`Tg0e` = 0,0 °C, `Tg0j`/`Tg1U`/`Tg1k` = −4,0 °C, `Tg0k` = 2,4 °C — durante segundos de cada vez (19 % das amostras numa observação de 10 min, 01/12/2026). Tratados como «Inativo» (regra < 10 °C). |
 | Memória | `Tm0p Tm1p` | `Tm2p` não existe. |
 | SSD | `TH0x`, IOHID `NAND CH0 temp` | Duas fontes do mesmo componente; o indicador «SSD» usa o máximo. |
 | SoC | IOHID `PMU tdie1…14` × 3 PMU (42 sensores) | Sem serviços `MTR` neste modelo. |

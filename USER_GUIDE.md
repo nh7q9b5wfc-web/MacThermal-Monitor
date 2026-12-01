@@ -65,6 +65,7 @@ Abra-a a partir do painel (ícone de janela), do menu **Janela › Janela do Mac
 - Os restantes valores são **medidos** diretamente por um sensor.
 - O **estado térmico** é uma avaliação do macOS e **não é uma temperatura**.
 - **Inativo** significa que o sensor existe mas não está a medir nesse momento (por exemplo, núcleos desligados em repouso).
+- **«Última leitura às …»** sob um valor indica que os sensores desse componente pararam de medir por instantes (por exemplo, a GPU desliga-se quando está parada) e que é mostrada a última leitura real. Se o componente continuar parado mais de um minuto, aparece **«Em repouso — sensores inativos»**.
 - **Dados desatualizados** indica que a última leitura falhou e está a ser mostrado o último valor válido.
 - Um traço «—» indica que não há leitura disponível.
 

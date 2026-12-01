@@ -259,7 +259,9 @@ public final class HistoryStore: @unchecked Sendable {
             }
         }
         lock.unlock()
-        return HistorySeriesProcessing.downsample(HistorySeriesProcessing.insertGaps(points), maxPoints: maxPoints)
+        let continuous = HistorySeriesProcessing.bridgeShortGaps(HistorySeriesProcessing.insertGaps(points),
+                                                                 maxDuration: HistorySeriesProcessing.bridgeableGap)
+        return HistorySeriesProcessing.downsample(continuous, maxPoints: maxPoints)
     }
 
     public func statistics(_ id: SensorID) -> SensorStatistics? {
@@ -325,6 +327,39 @@ public final class HistoryStore: @unchecked Sendable {
 // MARK: - Processamento de séries
 
 public enum HistorySeriesProcessing {
+    /// Interrupções até esta duração (ex.: GPU em repouso, núcleos desligados) não cortam a linha
+    /// dos gráficos. Interrupções mais longas continuam a aparecer como lacunas.
+    public static let bridgeableGap: TimeInterval = 60
+
+    /// Remove sequências de pontos sem valor quando os pontos válidos à volta estão a ≤ `maxDuration`.
+    /// Os dados guardados não são alterados: isto afeta apenas a apresentação.
+    public static func bridgeShortGaps(_ points: [HistoryPoint], maxDuration: TimeInterval) -> [HistoryPoint] {
+        guard points.contains(where: { $0.value == nil }) else { return points }
+        var out: [HistoryPoint] = []
+        out.reserveCapacity(points.count)
+        var i = 0
+        while i < points.count {
+            guard points[i].value == nil else {
+                out.append(points[i])
+                i += 1
+                continue
+            }
+            var j = i
+            while j < points.count && points[j].value == nil { j += 1 }
+            let before = out.last(where: { $0.value != nil })
+            let after = j < points.count ? points[j] : nil
+            let bridge: Bool
+            if let b = before, let a = after {
+                bridge = a.date.timeIntervalSince(b.date) <= maxDuration
+            } else {
+                bridge = false
+            }
+            if !bridge { out.append(contentsOf: points[i..<j]) }
+            i = j
+        }
+        return out
+    }
+
     /// Insere pontos nulos quando o intervalo entre pontos excede 2,5× o espaçamento típico
     /// (ex.: repouso do Mac, aplicação encerrada).
     public static func insertGaps(_ points: [HistoryPoint]) -> [HistoryPoint] {

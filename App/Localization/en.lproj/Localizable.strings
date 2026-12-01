@@ -107,6 +107,7 @@
 "History is kept in fixed-size circular buffers (native resolution, 10-second and 1-minute averages), so it never grows indefinitely. Saved files contain only sensor values, stored locally on this Mac." = "History is kept in fixed-size circular buffers (native resolution, 10-second and 1-minute averages), so it never grows indefinitely. Saved files contain only sensor values, stored locally on this Mac.";
 "Hysteresis: %@%@" = "Hysteresis: %@%@";
 "Identification" = "Identification";
+"Idle — sensors inactive" = "Idle — sensors inactive";
 "Include unidentified sensors" = "Include unidentified sensors";
 "Indicative colors (warning/limit)" = "Indicative colors (warning/limit)";
 "Indicators" = "Indicators";
@@ -117,6 +118,7 @@
 "Keep history between sessions" = "Keep history between sessions";
 "Key" = "Key";
 "Language" = "Language";
+"Last reading at %@" = "Last reading at %@";
 "Last saved" = "Last saved";
 "Light" = "Light";
 "Limit" = "Limit";
@@ -244,7 +246,9 @@
 "Temperature unit" = "Temperature unit";
 "Temperatures" = "Temperatures";
 "The System Management Controller did not report the number of fans. See System information for details." = "The System Management Controller did not report the number of fans. See System information for details.";
+"The component is idle and its sensors are not measuring (for example, the GPU or performance cores switched off)." = "The component is idle and its sensors are not measuring (for example, the GPU or performance cores switched off).";
 "The new language is applied after restarting the app." = "The new language is applied after restarting the app.";
+"The sensors of this component are not reporting right now (for example, the GPU switches off when idle). The last real reading is shown." = "The sensors of this component are not reporting right now (for example, the GPU switches off when idle). The last real reading is shown.";
 "Thermal state" = "Thermal state";
 "Thermal state (macOS)" = "Thermal state (macOS)";
 "Thermal state: %@" = "Thermal state: %@";

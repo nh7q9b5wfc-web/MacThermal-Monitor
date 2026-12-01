@@ -63,7 +63,8 @@ struct HistoryTests {
         h.append(snap(base + 2, ["a": 1]))
         h.append(snap(base + 4, ["a": 1, "b": 3]))
         let pts = h.series("b", range: 60, now: Date(timeIntervalSince1970: base + 5))
-        #expect(pts.map(\.value) == [2, nil, 3])
+        // Uma leitura em falta isolada (2 s) não corta a linha; a lacuna longa é testada à parte.
+        #expect(pts.map(\.value) == [2, 3])
     }
 
     @Test func outOfOrderSamplesIgnored() {
@@ -190,5 +191,41 @@ final class HistoryPerformanceTests: XCTestCase {
         }
         // Limite teórico: (3600 + 2160 + 1440) × 8 + 100 × (3600 + 2160 + 1440) × 12 ≈ 8,7 MB
         XCTAssertLessThan(h.estimatedMemoryBytes, 9 * 1024 * 1024)
+    }
+}
+
+@Suite("Gráficos: sensores inativos vs. períodos sem dados")
+struct InactiveGapTests {
+    let base: TimeInterval = 1_800_000_000
+
+    @Test func shortInactivityDoesNotBreakTheLine() {
+        let h = HistoryStore()
+        // 40 s com leitura, 10 s com a GPU inativa (sem valor), 40 s com leitura — a cada 2 s.
+        for i in 0..<45 {
+            let t = base + Double(i) * 2
+            let inactive = (20..<25).contains(i)
+            h.append(snap(t, inactive ? ["cpu": 40] : ["cpu": 40, "gpu": 30]))
+        }
+        let pts = h.series("gpu", range: 300, now: Date(timeIntervalSince1970: base + 90))
+        #expect(!pts.contains { $0.value == nil }, "Inatividade curta não deve cortar a linha")
+    }
+
+    @Test func longInactivityStillShowsGap() {
+        let h = HistoryStore()
+        for i in 0..<120 {
+            let t = base + Double(i) * 2
+            let inactive = (20..<80).contains(i) // 120 s sem valor
+            h.append(snap(t, inactive ? ["cpu": 40] : ["cpu": 40, "gpu": 30]))
+        }
+        let pts = h.series("gpu", range: 600, now: Date(timeIntervalSince1970: base + 240))
+        #expect(pts.contains { $0.value == nil }, "Inatividade longa deve aparecer como lacuna")
+    }
+
+    @Test func appPausesStillShowGaps() {
+        let h = HistoryStore()
+        for i in 0..<20 { h.append(snap(base + Double(i) * 2, ["gpu": 30])) }
+        for i in 0..<20 { h.append(snap(base + 640 + Double(i) * 2, ["gpu": 31])) } // 10 min sem recolha
+        let pts = h.series("gpu", range: 900, now: Date(timeIntervalSince1970: base + 700))
+        #expect(pts.contains { $0.value == nil })
     }
 }

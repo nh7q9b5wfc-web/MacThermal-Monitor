@@ -336,3 +336,84 @@ struct PlausibilityTests {
         #expect(e.sample().snapshot.readings[.smc("Tp01")]?.status == .ok)
     }
 }
+
+/// Reproduz o comportamento observado no M4 Pro (01/12/2026): com a GPU desligada (power-gating),
+/// o SMC devolve valores fixos impossíveis em todas as chaves da GPU (0,0 / −4,0 / 2,4 °C).
+@Suite("Componente inativo (GPU em repouso)")
+struct InactiveComponentTests {
+    func gpuSMC() -> MockSMC {
+        let smc = MockSMC()
+        smc.setFloat("Tg1U", 31.0)
+        smc.setFloat("Tg1k", 30.6)
+        smc.setFloat("Tg0K", 30.2)
+        smc.setFloat("Tg0k", 37.3)
+        smc.setFloat("Te05", 36.5)
+        smc.setFloat("Te0S", 36.9)
+        return smc
+    }
+
+    func gate(_ smc: MockSMC) {
+        smc.setFloat("Tg1U", -4.0)
+        smc.setFloat("Tg1k", -4.0)
+        smc.setFloat("Tg0K", 0.0)
+        smc.setFloat("Tg0k", 2.4)
+    }
+
+    func engine(_ smc: MockSMC) -> MonitoringEngine {
+        let e = MonitoringEngine(profile: Profiles.appleSilicon(4, .pro), providers: [SMCTemperatureProvider(smc: smc)],
+                                 fanProvider: nil, thermalState: { .nominal })
+        e.discover(options: MonitoringOptions())
+        return e
+    }
+
+    @Test func gatedGPUKeepsLastRealValueAsStale() throws {
+        let smc = gpuSMC()
+        let e = engine(smc)
+        let t0 = Date()
+        let s0 = e.sample(now: t0).snapshot
+        let real = try #require(s0.value(.derived(.gpu, .average)))
+        gate(smc)
+        let s1 = e.sample(now: t0.addingTimeInterval(2)).snapshot
+        let avg = try #require(s1.readings[.derived(.gpu, .average)])
+        #expect(avg.status == .stale, "GPU em repouso não deve aparecer como «—» de imediato")
+        #expect(avg.value == real, "Mantém a última leitura REAL (não inventa valores)")
+        #expect(avg.timestamp == t0, "A hora indica quando foi medida")
+        #expect(s1.readings[.derived(.gpu, .maximum)]?.status == .stale)
+        // Os sensores individuais continuam marcados como inativos.
+        #expect(s1.readings[.smc("Tg1U")]?.status == .unavailable)
+        // A CPU não é afetada.
+        #expect(s1.readings[.derived(.cpu, .average)]?.status == .ok)
+    }
+
+    @Test func longInactivityBecomesUnavailable() {
+        let smc = gpuSMC()
+        let e = engine(smc)
+        let t0 = Date()
+        _ = e.sample(now: t0)
+        gate(smc)
+        let s = e.sample(now: t0.addingTimeInterval(61)).snapshot
+        #expect(s.readings[.derived(.gpu, .average)]?.status == .unavailable)
+        #expect(s.readings[.derived(.gpu, .average)]?.value == nil)
+    }
+
+    @Test func recoversWhenGPUWakes() {
+        let smc = gpuSMC()
+        let e = engine(smc)
+        let t0 = Date()
+        _ = e.sample(now: t0)
+        gate(smc)
+        _ = e.sample(now: t0.addingTimeInterval(2))
+        smc.setFloat("Tg1U", 33.0); smc.setFloat("Tg1k", 33.0); smc.setFloat("Tg0K", 33.0); smc.setFloat("Tg0k", 33.0)
+        let s = e.sample(now: t0.addingTimeInterval(4)).snapshot
+        #expect(s.readings[.derived(.gpu, .average)]?.status == .ok)
+        #expect(s.value(.derived(.gpu, .average)) == 33)
+    }
+
+    @Test func noHoldWithoutPreviousRealValue() {
+        let smc = gpuSMC()
+        gate(smc)
+        let e = engine(smc)
+        let s = e.sample().snapshot
+        #expect(s.readings[.derived(.gpu, .average)]?.status == .unavailable)
+    }
+}

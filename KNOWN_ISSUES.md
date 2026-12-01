@@ -19,6 +19,8 @@
 | 13 | Com a janela principal aberta, o consumo sobe para ≈2,3 % de CPU e ≈82 MB (SwiftUI a atualizar os cartões a cada 2 s). Ao fechar, volta a ≈0,4 %. | Apenas com a janela visível. | Aceitável; otimização proposta no ROADMAP. |
 | 14 | Os valores podem diferir de outras aplicações de monitorização. | Diferentes sensores e metodologias de média. | O identificador técnico de cada valor é visível em Preferências › Avançadas. |
 
+| 15 | **GPU do M4 Pro em repouso:** quando a GPU se desliga, o SMC devolve valores fixos impossíveis (0 / −4 / 2,4 °C) em todas as chaves da GPU. | A média e o máximo da GPU mostram a última leitura real (até 60 s), marcada com a hora; depois «Em repouso». | Tratado (01/12/2026). |
+
 ## Erros críticos conhecidos
 
 Nenhum.
@@ -34,3 +36,4 @@ Nenhum.
 - Interruptor «Iniciar automaticamente» mostrava o estado antigo (o SMAppService atualiza de forma assíncrona) — corrigido, com indicação do estado real.
 - Gráficos de períodos curtos ignoravam o histórico restaurado após reinício — corrigido.
 - Agrupamento de milhares em algumas regiões («1 000 RPM») — removido.
+- **Temperatura da GPU a aparecer e desaparecer («—» e gráfico cortado)** — causa confirmada com registo de diagnóstico e leituras brutas: GPU desligada em repouso → valores-sentinela do SMC → agregado indisponível a cada poucos segundos. Corrigido com retenção da última leitura real (60 s, marcada como desatualizada) e gráficos contínuos em interrupções curtas.

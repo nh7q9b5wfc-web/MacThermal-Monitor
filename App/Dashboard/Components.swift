@@ -265,3 +265,28 @@ struct ThrottledSparkline: View, Equatable {
         Sparkline(points: pts, color: temp ? TemperatureTint.color(colorValue) : .accentColor)
     }
 }
+
+/// Nota sob um valor quando este não é uma leitura atual:
+/// - desatualizado: mostra a hora da última leitura real (ex.: GPU desligada em repouso);
+/// - inativo: o componente está em repouso e os sensores não estão a medir.
+struct ReadingNote: View {
+    var reading: SensorReading?
+    var compact = false
+
+    var body: some View {
+        switch reading?.status {
+        case .stale?:
+            Text("Last reading at \(TimeText.time(reading!.timestamp))")
+                .font(compact ? .caption2 : .caption)
+                .foregroundStyle(.secondary)
+                .help(Text("The sensors of this component are not reporting right now (for example, the GPU switches off when idle). The last real reading is shown."))
+        case .unavailable?:
+            Text("Idle — sensors inactive")
+                .font(compact ? .caption2 : .caption)
+                .foregroundStyle(.secondary)
+                .help(Text("The component is idle and its sensors are not measuring (for example, the GPU or performance cores switched off)."))
+        default:
+            EmptyView()
+        }
+    }
+}

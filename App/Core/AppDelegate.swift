@@ -1,4 +1,5 @@
 import AppKit
+import os
 import SwiftUI
 
 @MainActor
@@ -55,12 +56,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func registerSleepWake() {
         let nc = NSWorkspace.shared.notificationCenter
         nc.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
+            Logger(subsystem: "pt.macthermalmonitor", category: "app").notice("Repouso do sistema: recolha suspensa")
             MainActor.assumeIsolated {
                 self?.coordinator.historyController.saveIfNeeded()
                 self?.coordinator.monitor.pause()
             }
         }
         nc.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            Logger(subsystem: "pt.macthermalmonitor", category: "app").notice("Despertar do sistema: recolha retomada")
             MainActor.assumeIsolated { self?.coordinator.monitor.resume() }
         }
         // Alterações de monitores: força o redesenho da barra de menus.

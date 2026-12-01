@@ -160,7 +160,9 @@ struct PopoverTile: View {
                 if let id, let d = monitor.descriptor(id) { AggregationBadge(aggregation: d.aggregation) }
             }
             ValueText(text: settings.formatter.temperature(value), size: 22,
-                      color: settings.menuBar.useColors ? level.color : .primary)
+                      color: id.flatMap { monitor.snapshot.readings[$0]?.status } == .stale ? .secondary
+                          : (settings.menuBar.useColors ? level.color : .primary))
+            if let id { ReadingNote(reading: monitor.snapshot.readings[id], compact: true) }
             Group {
                 if let id {
                     ThrottledSparkline(id: id, range: 300, maxPoints: 90, unit: unit, isTemperature: true,

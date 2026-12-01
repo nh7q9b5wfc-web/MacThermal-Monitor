@@ -143,7 +143,9 @@ struct OverviewCard: View {
                 if let d { AggregationBadge(aggregation: d.aggregation) }
             }
             HStack(alignment: .firstTextBaseline) {
-                ValueText(text: s.formatter.temperature(value), size: 34, color: level == .normal ? .primary : level.color)
+                ValueText(text: s.formatter.temperature(value), size: 34,
+                          color: id.flatMap { monitor.snapshot.readings[$0]?.status } == .stale ? .secondary
+                              : (level == .normal ? .primary : level.color))
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     ForEach(secondary, id: \.0) { line in
@@ -154,6 +156,7 @@ struct OverviewCard: View {
                     }
                 }
             }
+            if let id { ReadingNote(reading: monitor.snapshot.readings[id]) }
             Group {
                 if let id {
                     ThrottledSparkline(id: id, range: 600, maxPoints: 120, unit: s.temperatureUnit, isTemperature: true,

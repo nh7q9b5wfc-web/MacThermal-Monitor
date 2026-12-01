@@ -1,6 +1,10 @@
 import Foundation
+import os
 import MTCore
 import MTHardware
+
+/// Registo de diagnóstico (unified logging): `log stream --predicate 'subsystem == "pt.macthermalmonitor"'`.
+let engineLog = Logger(subsystem: "pt.macthermalmonitor", category: "engine")
 
 /// Motor único de recolha: descobre sensores, lê todos os fornecedores, valida, calcula
 /// agregados, deteta duplicados e dados desatualizados, e recupera de falhas de comunicação.
@@ -24,6 +28,17 @@ public final class MonitoringEngine {
     private var aggregateGroups: [(category: SensorCategory, members: [SensorID])] = []
     private var descriptorIndex: [SensorID: SensorDescriptor] = [:]
     private var cachedResults: [String: (time: Date, result: ProviderReadResult)] = [:]
+    /// Agregados atualmente sem leituras válidas (para registar só as transições).
+    private var unavailableAggregates: Set<SensorCategory> = []
+    /// Última leitura real de cada agregado (média/máximo).
+    private var lastAggregate: [SensorID: (value: Double, time: Date)] = [:]
+
+    /// Tempo durante o qual um agregado sem leituras válidas mantém a última leitura REAL, marcada
+    /// como desatualizada. Motivo: no M4 Pro, a GPU desliga-se (power-gating) quando está parada e
+    /// o SMC devolve então valores fixos impossíveis (0,0 / −4,0 / 2,4 °C) em todas as chaves da
+    /// GPU, durante segundos de cada vez (observado a 01/12/2026). Sem esta janela, a média
+    /// alternava entre um valor e «—» de poucos em poucos segundos.
+    public var aggregateHoldWindow: TimeInterval = 60
 
     public init(profile: HardwareProfile, providers: [TemperatureProvider], fanProvider: FanProvider?,
                 thermalState: @escaping () -> ThermalPressure = { ThermalPressure(ProcessInfo.processInfo.thermalState) }) {
@@ -131,11 +146,13 @@ public final class MonitoringEngine {
                 // Fornecedor em falha: tenta recuperar com espera exponencial.
                 if now >= rec.nextAttempt {
                     if p.recover() {
+                        engineLog.notice("Fornecedor \(p.providerID, privacy: .public) recuperado após \(rec.failures) tentativa(s); nova descoberta")
                         recovery[p.providerID] = nil
                         discover(options: options)
                         inventoryChanged = true
                     } else {
                         let failures = rec.failures + 1
+                        engineLog.error("Fornecedor \(p.providerID, privacy: .public): recuperação falhou (tentativa \(failures))")
                         let delay = min(pow(2, Double(failures)), 60)
                         recovery[p.providerID] = (failures, now.addingTimeInterval(delay))
                     }
@@ -154,7 +171,11 @@ public final class MonitoringEngine {
                 if p.minimumReadInterval > 0 { cachedResults[p.providerID] = (now, r) }
             }
             if r.connectionLost && recovery[p.providerID] == nil {
+                engineLog.error("Fornecedor \(p.providerID, privacy: .public): ligação perdida (\(r.failed.count) leituras falhadas)")
                 recovery[p.providerID] = (1, now.addingTimeInterval(2))
+            } else if !r.failed.isEmpty && readTime == now {
+                let keys = r.failed.map(\.rawValue).sorted().prefix(12).joined(separator: ",")
+                engineLog.notice("Fornecedor \(p.providerID, privacy: .public): \(r.failed.count) leitura(s) falhada(s): \(keys, privacy: .public)")
             }
             for (id, v) in r.values { readings[id] = classify(id: id, value: v, now: readTime) }
             for id in r.failed { readings[id] = staleOrError(id: id, now: now) }
@@ -185,11 +206,32 @@ public final class MonitoringEngine {
             let avgID = SensorID.derived(group.category, .average)
             let maxID = SensorID.derived(group.category, .maximum)
             if values.isEmpty {
-                readings[avgID] = .missing(.unavailable, at: now)
-                readings[maxID] = .missing(.unavailable, at: now)
+                for id in [avgID, maxID] {
+                    if let last = lastAggregate[id], now.timeIntervalSince(last.time) <= aggregateHoldWindow {
+                        readings[id] = SensorReading(value: last.value, status: .stale, timestamp: last.time)
+                    } else {
+                        readings[id] = .missing(.unavailable, at: now)
+                    }
+                }
+                if unavailableAggregates.insert(group.category).inserted {
+                    let detail = group.members.map { id -> String in
+                        let r = readings[id]
+                        let v = r?.value.map { String(format: "%.2f", $0) } ?? "-"
+                        let dup = duplicateDetector.duplicates[id] != nil ? "(dup)" : ""
+                        return "\(id.rawValue)=\(v)/\(r?.status.rawValue ?? "sem-leitura")\(dup)"
+                    }.joined(separator: " ")
+                    engineLog.info("Agregado \(group.category.rawValue, privacy: .public) sem leituras válidas: \(detail, privacy: .public)")
+                }
             } else {
-                readings[avgID] = .ok(values.reduce(0, +) / Double(values.count), at: now)
-                readings[maxID] = .ok(values.max()!, at: now)
+                if unavailableAggregates.remove(group.category) != nil {
+                    engineLog.info("Agregado \(group.category.rawValue, privacy: .public) de novo com leituras válidas")
+                }
+                let avg = values.reduce(0, +) / Double(values.count)
+                let mx = values.max()!
+                readings[avgID] = .ok(avg, at: now)
+                readings[maxID] = .ok(mx, at: now)
+                lastAggregate[avgID] = (avg, now)
+                lastAggregate[maxID] = (mx, now)
             }
         }
 

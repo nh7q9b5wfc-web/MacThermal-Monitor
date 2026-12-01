@@ -265,5 +265,9 @@ T = {
 "Not registered": "Não registado",
 "Not found (move the app to the Applications folder)": "Não encontrado (mova a aplicação para a pasta Aplicações)",
 "Login item status: %@": "Estado do item de início de sessão: %@",
+"Last reading at %@": "Última leitura às %@",
+"Idle — sensors inactive": "Em repouso — sensores inativos",
+"The sensors of this component are not reporting right now (for example, the GPU switches off when idle). The last real reading is shown.": "Os sensores deste componente não estão a medir neste momento (por exemplo, a GPU desliga-se quando está parada). É mostrada a última leitura real.",
+"The component is idle and its sensors are not measuring (for example, the GPU or performance cores switched off).": "O componente está em repouso e os sensores não estão a medir (por exemplo, a GPU ou os núcleos de desempenho desligados).",
 "min": "mín.", "s": "s", "t": "t", "v": "v",
 }

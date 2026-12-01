@@ -37,6 +37,13 @@ QA visual: lançar a app com `--qa-show-popover` ou `--qa-show-settings <general
 - IOHID custa ~1,5 ms por serviço (64 serviços ≈ 90 ms) → lido no máximo a cada 10 s.
 - `PMU tdev2` devolve −9201 → rejeitado; `PMU tcal` é calibração → excluído.
 - Sem serviços `MTR` (pACC/GPU/SOC/ANE) no M4 Pro.
+- GPU em repouso (power-gating): todas as chaves `Tg…` devolvem ao mesmo tempo 0,0 / −4,0 / 2,4 °C → «Inativo»; os agregados mantêm a última leitura real 60 s (`aggregateHoldWindow`) e os gráficos ligam interrupções ≤ 60 s (`HistorySeriesProcessing.bridgeableGap`).
+
+## Diagnóstico
+```bash
+/usr/bin/log show --last 1h --style compact --info --predicate 'subsystem == "pt.macthermalmonitor"'   # usar /usr/bin/log: `log` é builtin do zsh
+swift run -c release --package-path Packages/MacThermalKit mtsensors --watch 90 --category gpu
+```
 
 ## Documentação a manter
 README, MASTER_SPEC, ARCHITECTURE, ROADMAP, CURRENT_STATE (atualizar no fim de cada fase), SENSOR_DATABASE, COMPATIBILITY, SECURITY, BUILD_INSTRUCTIONS, INSTALLATION, USER_GUIDE (incluído na app), TEST_PLAN, TEST_REPORT, PERFORMANCE_REPORT, CHANGELOG, THIRD_PARTY_NOTICES, KNOWN_ISSUES, RELEASE_NOTES.
